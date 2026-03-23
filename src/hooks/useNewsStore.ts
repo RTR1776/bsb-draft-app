@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import Fuse from 'fuse.js'
-import { Player } from './useDraftStore'
+import { Player } from './useLeagueStore'
 
 // ─────────────────────────────────────────
 // Types

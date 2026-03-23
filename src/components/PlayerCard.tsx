@@ -1,12 +1,10 @@
 'use client'
-import { Player } from '@/hooks/useDraftStore'
+import { Player } from '@/hooks/useLeagueStore'
 import { NewsItem } from '@/hooks/useNewsStore'
 import { PosBadge } from './PosBadge'
+import { TEAM_NAMES } from './constants'
 import { useEffect, useRef } from 'react'
 
-// ─────────────────────────────────────────
-// Tier label + color
-// ─────────────────────────────────────────
 function tierLabel(tier?: number): { text: string; cls: string } {
   switch (tier) {
     case 1: return { text: 'ELITE', cls: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40' }
@@ -17,9 +15,6 @@ function tierLabel(tier?: number): { text: string; cls: string } {
   }
 }
 
-// ─────────────────────────────────────────
-// Hand display helper
-// ─────────────────────────────────────────
 function handLabel(code?: string): string {
   if (!code) return '—'
   switch (code) {
@@ -30,9 +25,6 @@ function handLabel(code?: string): string {
   }
 }
 
-// ─────────────────────────────────────────
-// Debut year helper
-// ─────────────────────────────────────────
 function debutYear(debut?: string): string {
   if (!debut) return '—'
   return debut.split('-')[0]
@@ -46,9 +38,6 @@ function mlbYears(debut?: string): string {
   return `${years} yr${years !== 1 ? 's' : ''}`
 }
 
-// ─────────────────────────────────────────
-// Mini bar chart for historical FPTS
-// ─────────────────────────────────────────
 function FptsHistoryChart({ histFpts, currentFpts }: { histFpts?: Record<string, number>; currentFpts: number }) {
   const seasons = ['2022', '2023', '2024']
   const allVals = [...seasons.map(s => histFpts?.[s] || 0), currentFpts]
@@ -79,7 +68,6 @@ function FptsHistoryChart({ histFpts, currentFpts }: { histFpts?: Record<string,
           </div>
         )
       })}
-      {/* 2025 projection */}
       <div className="flex flex-col items-center gap-0.5 flex-1">
         <span className="text-[9px] text-bsb-gold font-bold font-mono">{Math.round(currentFpts)}</span>
         <div
@@ -92,9 +80,6 @@ function FptsHistoryChart({ histFpts, currentFpts }: { histFpts?: Record<string,
   )
 }
 
-// ─────────────────────────────────────────
-// Stat row — shows category, raw stat, points
-// ─────────────────────────────────────────
 function StatLine({ label, value, multiplier, suffix }: {
   label: string; value: number | undefined; multiplier: number; suffix?: string
 }) {
@@ -106,7 +91,7 @@ function StatLine({ label, value, multiplier, suffix }: {
     <div className={`flex items-center justify-between py-[2px] ${isHighImpact ? 'bg-white/5 rounded px-1 -mx-1' : ''}`}>
       <span className="text-[11px] text-bsb-dim w-12">{label}</span>
       <span className="text-[11px] text-white/70 font-mono w-10 text-right">{typeof value === 'number' ? (suffix ? value.toFixed(1) : Math.round(value)) : '—'}</span>
-      <span className="text-[9px] text-white/30 w-6 text-center">×{Math.abs(multiplier)}</span>
+      <span className="text-[9px] text-white/30 w-6 text-center">x{Math.abs(multiplier)}</span>
       <span className={`text-[11px] font-mono font-bold w-12 text-right ${isNeg ? 'text-red-400/80' : pts > 0 ? 'text-green-400/80' : 'text-white/25'
         }`}>
         {isNeg && pts !== 0 ? '' : '+'}{pts.toFixed(0)}{suffix || ''}
@@ -115,21 +100,14 @@ function StatLine({ label, value, multiplier, suffix }: {
   )
 }
 
-// ─────────────────────────────────────────
-// PLAYER CARD COMPONENT
-// ─────────────────────────────────────────
 export function PlayerCard({
   player,
-  pana,
   onClose,
-  onDraft,
   allPlayers,
   playerNews,
 }: {
   player: Player
-  pana: number
   onClose: () => void
-  onDraft: (id: string) => void
   allPlayers: Player[]
   playerNews?: NewsItem[]
 }) {
@@ -137,7 +115,6 @@ export function PlayerCard({
   const tier = tierLabel(player.tier)
   const overlayRef = useRef<HTMLDivElement>(null)
 
-  // Close on Escape
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -146,35 +123,18 @@ export function PlayerCard({
     return () => window.removeEventListener('keydown', handler)
   }, [onClose])
 
-  // Close on click outside
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === overlayRef.current) onClose()
   }
-
-  // Find comparable — closest FPTS at same position who isn't this player
-  const comparable = allPlayers
-    .filter(p =>
-      p.id !== player.id &&
-      !p.drafted &&
-      (isPitcher ? p.role === player.role : p.positions.includes(player.pos))
-    )
-    .sort((a, b) => Math.abs(a.fpts - player.fpts) - Math.abs(b.fpts - player.fpts))
-    .slice(0, 1)[0]
-
-  // Next available at position
-  const nextAvail = allPlayers
-    .filter(p =>
-      p.id !== player.id &&
-      !p.drafted &&
-      (isPitcher ? p.role === player.role : p.positions.includes(player.pos)) &&
-      p.fpts < player.fpts
-    )
-    .sort((a, b) => b.fpts - a.fpts)[0]
 
   // Trend: is the projection up or down vs last actual year?
   const lastActualYear = ['2024', '2023', '2022'].find(yr => player.histFpts?.[yr])
   const lastActualFpts = lastActualYear ? player.histFpts?.[lastActualYear] : undefined
   const trend = lastActualFpts ? player.fpts - lastActualFpts : undefined
+
+  // BSB team owner
+  const bsbTeamName = player.drafted && player.draftedBy !== undefined
+    ? TEAM_NAMES[player.draftedBy] : null
 
   return (
     <div
@@ -183,17 +143,15 @@ export function PlayerCard({
       onClick={handleOverlayClick}
     >
       <div className="bg-bsb-dark border border-white/15 rounded-xl shadow-2xl shadow-black/50 w-[520px] max-h-[90vh] overflow-y-auto">
-        {/* ── HEADER ── */}
+        {/* HEADER */}
         <div className={`relative px-5 pt-5 pb-4 rounded-t-xl ${player.tier === 1 ? 'bg-gradient-to-br from-yellow-900/30 to-transparent' :
             player.tier === 2 ? 'bg-gradient-to-br from-blue-900/20 to-transparent' : ''
           }`}>
-          {/* Close button */}
           <button
             onClick={onClose}
             className="absolute top-3 right-3 text-white/30 hover:text-white text-lg leading-none w-6 h-6 flex items-center justify-center rounded hover:bg-white/10 transition-all"
-          >✕</button>
+          >&#x2715;</button>
 
-          {/* Name + Position badges */}
           <div className="flex items-start gap-3">
             <div className="flex-1 min-w-0">
               <h2 className="text-xl font-black text-white truncate">{player.name}</h2>
@@ -212,6 +170,19 @@ export function PlayerCard({
               </div>
             </div>
           </div>
+
+          {/* BSB Team owner badge */}
+          {bsbTeamName && (
+            <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-bsb-accent/10 border border-bsb-accent/20">
+              <span className="text-[10px] text-bsb-dim">BSB Team:</span>
+              <span className="text-xs font-bold text-bsb-accent">{bsbTeamName}</span>
+            </div>
+          )}
+          {!player.drafted && (
+            <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-1 rounded bg-green-500/10 border border-green-500/20">
+              <span className="text-xs font-bold text-green-400">Free Agent</span>
+            </div>
+          )}
 
           {/* Bio row */}
           <div className="flex items-center gap-3 mt-3 text-xs text-bsb-dim flex-wrap">
@@ -260,15 +231,15 @@ export function PlayerCard({
             )}
           </div>
 
-          {/* Profile badges: injury, consistency, age curve */}
+          {/* Profile badges */}
           <div className="flex items-center gap-1.5 mt-2 flex-wrap">
             {player.injuryFlag && player.injuryFlag !== 'HEALTHY' && (
               <span className={`text-[9px] px-1.5 py-0.5 rounded border font-bold ${player.injuryFlag === 'SEVERE' ? 'bg-red-500/20 text-red-400 border-red-500/40' :
                   player.injuryFlag === 'MODERATE' ? 'bg-orange-500/20 text-orange-400 border-orange-500/40' :
                     'bg-yellow-500/20 text-yellow-400 border-yellow-500/40'
                 }`}>
-                {player.injuryFlag === 'SEVERE' ? '⚠ INJURY RISK' :
-                  player.injuryFlag === 'MODERATE' ? '⚠ INJURY PRONE' : 'MINOR INJ'}
+                {player.injuryFlag === 'SEVERE' ? 'INJURY RISK' :
+                  player.injuryFlag === 'MODERATE' ? 'INJURY PRONE' : 'MINOR INJ'}
               </span>
             )}
             {player.consistencyGrade && (
@@ -292,7 +263,7 @@ export function PlayerCard({
           </div>
         </div>
 
-        {/* ── BSB SCORE HERO ── */}
+        {/* BSB SCORE */}
         <div className="px-5 py-4 border-t border-white/10">
           <div className="flex items-center justify-between">
             <div>
@@ -301,7 +272,7 @@ export function PlayerCard({
               {trend !== undefined && (
                 <div className={`text-[11px] font-bold mt-0.5 ${trend > 0 ? 'text-green-400' : trend < 0 ? 'text-red-400' : 'text-bsb-dim'
                   }`}>
-                  {trend > 0 ? '▲' : trend < 0 ? '▼' : '—'} {Math.abs(Math.round(trend))} pts vs {lastActualYear} actual
+                  {trend > 0 ? '>' : trend < 0 ? '<' : '='} {Math.abs(Math.round(trend))} pts vs {lastActualYear} actual
                 </div>
               )}
             </div>
@@ -314,13 +285,6 @@ export function PlayerCard({
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-bsb-dim uppercase">PANA</div>
-                <div className={`text-lg font-black ${pana >= 20 ? 'text-red-400' : pana >= 10 ? 'text-orange-400' : 'text-white/40'
-                  }`}>
-                  {pana > 0 ? `+${pana}` : pana}
-                </div>
-              </div>
-              <div>
                 <div className="text-[10px] text-bsb-dim uppercase">WAR</div>
                 <div className="text-lg font-black text-white/60">{player.war || '—'}</div>
               </div>
@@ -328,44 +292,13 @@ export function PlayerCard({
           </div>
         </div>
 
-        {/* ── BSB PROJECTION vs STEAMER ── */}
-        {player.bsbFpts != null && (
-          <div className="px-5 py-3 border-t border-white/10">
-            <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">BSB Custom Projection</div>
-            <div className="flex items-center gap-4">
-              <div className="text-center">
-                <div className="text-2xl font-black text-bsb-gold">{player.bsbFpts}</div>
-                <div className="text-[9px] text-bsb-dim">BSB Proj</div>
-              </div>
-              <div className="text-white/15 text-lg">vs</div>
-              <div className="text-center">
-                <div className="text-2xl font-black text-white/40">{player.fpts}</div>
-                <div className="text-[9px] text-bsb-dim">Steamer</div>
-              </div>
-              <div className={`text-sm font-bold ml-1 ${(player.bsbDelta || 0) > 0 ? 'text-green-400' :
-                  (player.bsbDelta || 0) < 0 ? 'text-red-400' : 'text-white/30'
-                }`}>
-                {(player.bsbDelta || 0) > 0 ? '+' : ''}{player.bsbDelta}
-              </div>
-              <div className="ml-auto text-right">
-                <div className="text-[9px] text-white/30">{player.projectionYears || 0}yr data</div>
-                {player.ageAdj != null && player.ageAdj !== 1.0 && (
-                  <div className="text-[9px] text-white/25">
-                    age adj: {player.ageAdj < 1 ? '' : '+'}{Math.round((player.ageAdj - 1) * 100)}%
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ── 3-YEAR HISTORY ── */}
+        {/* 3-YEAR HISTORY */}
         <div className="px-5 py-3 border-t border-white/10">
           <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">BSB Fantasy Points History</div>
           <FptsHistoryChart histFpts={player.histFpts} currentFpts={player.fpts} />
         </div>
 
-        {/* ── DURABILITY & CONSISTENCY ── */}
+        {/* DURABILITY & CONSISTENCY */}
         {(player.gamesPlayed || player.cv != null) && (
           <div className="px-5 py-3 border-t border-white/10">
             <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">Durability & Consistency</div>
@@ -428,7 +361,7 @@ export function PlayerCard({
           </div>
         )}
 
-        {/* ── SCORING BREAKDOWN ── */}
+        {/* SCORING BREAKDOWN */}
         <div className="px-5 py-3 border-t border-white/10">
           <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-1.5">
             {isPitcher ? 'Pitching' : 'Batting'} Scoring Breakdown
@@ -466,7 +399,7 @@ export function PlayerCard({
           </div>
         </div>
 
-        {/* ── ADVANCED STATS ── */}
+        {/* ADVANCED STATS */}
         <div className="px-5 py-3 border-t border-white/10">
           <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">Advanced</div>
           <div className="grid grid-cols-4 gap-2">
@@ -514,49 +447,26 @@ export function PlayerCard({
           </div>
         </div>
 
-        {/* ── DRAFT CONTEXT ── */}
+        {/* PLAYER STATUS */}
         <div className="px-5 py-3 border-t border-white/10">
-          <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">Draft Context</div>
+          <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">Player Info</div>
           <div className="space-y-1.5">
-            {/* Next available at position */}
-            {nextAvail && (
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-bsb-dim">Next at {isPitcher ? player.role : player.pos}</span>
-                <span className="text-white/70">
-                  {nextAvail.name} <span className="text-bsb-dim">({nextAvail.fpts} pts, -{Math.round(player.fpts - nextAvail.fpts)})</span>
-                </span>
-              </div>
-            )}
-            {/* Comparable */}
-            {comparable && comparable.id !== nextAvail?.id && (
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-bsb-dim">Comparable</span>
-                <span className="text-white/70">
-                  {comparable.name} <span className="text-bsb-dim">({comparable.fpts} pts)</span>
-                </span>
-              </div>
-            )}
-            {/* Position rank */}
             {player.posRank && (
               <div className="flex items-center justify-between text-xs">
                 <span className="text-bsb-dim">{isPitcher ? player.role : player.pos} Rank</span>
                 <span className="text-white/70 font-bold">#{player.posRank}</span>
               </div>
             )}
-            {/* Draft status */}
-            {player.drafted && player.draftedBy !== undefined && (
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-bsb-dim">Drafted by</span>
-                <span className={`font-bold ${player.draftedBy === 0 ? 'text-bsb-gold' : 'text-bsb-accent'}`}>
-                  {player.draftedBy === 0 ? 'YOU' : `Team ${player.draftedBy}`}
-                  {player.draftCategory && <span className="text-bsb-dim font-normal ml-1">({player.draftCategory})</span>}
-                </span>
-              </div>
-            )}
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-bsb-dim">Status</span>
+              <span className={`font-bold ${player.drafted ? 'text-bsb-accent' : 'text-green-400'}`}>
+                {player.drafted ? `Rostered - ${bsbTeamName}` : 'Free Agent'}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* ── PLAYER NEWS ── */}
+        {/* PLAYER NEWS */}
         {playerNews && playerNews.length > 0 && (
           <div className="px-5 py-3 border-t border-white/10">
             <div className="text-[10px] text-bsb-dim uppercase tracking-wider mb-2">
@@ -590,20 +500,12 @@ export function PlayerCard({
           </div>
         )}
 
-        {/* ── ACTION BAR ── */}
-        <div className="px-5 py-3 border-t border-white/10 flex items-center justify-between">
+        {/* CLOSE BAR */}
+        <div className="px-5 py-3 border-t border-white/10 flex items-center justify-end">
           <button
             onClick={onClose}
             className="px-3 py-1.5 text-xs text-bsb-dim hover:text-white hover:bg-white/5 rounded transition-all"
           >Close</button>
-          {!player.drafted && (
-            <button
-              onClick={() => { onDraft(player.id); onClose() }}
-              className="px-5 py-2 text-sm font-bold bg-bsb-gold/20 text-bsb-gold border border-bsb-gold/30 hover:bg-bsb-gold/30 hover:scale-[1.02] active:scale-[0.98] rounded transition-all"
-            >
-              Draft to My Team
-            </button>
-          )}
         </div>
       </div>
     </div>

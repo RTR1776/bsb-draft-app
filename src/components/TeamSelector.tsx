@@ -13,9 +13,9 @@ export function TeamSelector({ onSelect }: { onSelect: (teamNum: number) => void
       <div className="bg-bsb-dark border border-white/20 rounded-2xl shadow-2xl shadow-black/60 max-w-lg w-full mx-4 overflow-hidden">
         {/* Header */}
         <div className="px-6 pt-6 pb-4 text-center border-b border-white/10">
-          <div className="text-3xl mb-2">⚾</div>
+          <div className="text-3xl mb-2">&#x26BE;</div>
           <h2 className="text-xl font-black text-white">
-            BSB<span className="text-bsb-accent">DRAFT</span>
+            BSB <span className="text-bsb-accent">League Hub</span>
           </h2>
           <p className="text-sm text-bsb-dim mt-2">
             Select your team to get started
