@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { Player } from '@/hooks/useDraftStore'
+import { Player } from '@/hooks/useLeagueStore'
 import { NewsItem, NewsCategory } from '@/hooks/useNewsStore'
 
 const FILTERS: { key: string; label: string }[] = [

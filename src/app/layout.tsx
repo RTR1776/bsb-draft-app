@@ -3,8 +3,8 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'BSB Draft Command Center',
-  description: 'Box Score Baseball KDS Draft Strategy & Live Draft Tracker',
+  title: 'BSB League Hub',
+  description: 'Box Score Baseball League Rosters & Free Agent Tracker',
 }
 
 export default function RootLayout({
