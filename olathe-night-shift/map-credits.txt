@@ -1,0 +1,5 @@
+Map data © OpenStreetMap contributors, available under the Open Data Commons Open Database License (ODbL 1.0).
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Downtown Olathe extract from the OpenStreetMap API, November 26, 2026. Roads, footpaths, building outlines, recorded building heights and levels, parks, parking, rail, streams, walls and fences, and the surveyed positions of trees, street lamps, traffic signals, stop signs, crossings, hydrants, benches and flagpoles are projected into local metres and clipped to a 1.8 km square. Unrecorded building heights, façade details, fill-in lamps and trees, and traffic are artist interpretations.
+Landmark references include the City of Olathe, Olathe Public Library, Johnson County and Treanor's Johnson County Courthouse project.
