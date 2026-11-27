@@ -16,6 +16,9 @@ It is independent of the app in the rest of this repository.
 - Rigid-body collisions: cars are solid against walls, poles, trees and each other. Parked cars
   can be shoved, signs and hydrants knock over, and damage slows the car and eventually stops it.
 - Traffic that follows lanes, keeps its distance, and obeys signals and stop signs.
+- Police: crashes, knocked-over signs and red lights raise a wanted level; patrol cars chase you
+  until you get out of sight or get pulled over and fined.
+- Jobs: three courier runs and an endless taxi shift with fares, tips and rough-ride penalties.
 - Synthesised sound: engine, tyres, skids, impacts, horn, rain, thunder, wind, crickets, birds,
   a distant train, footsteps, doors and the radio.
 

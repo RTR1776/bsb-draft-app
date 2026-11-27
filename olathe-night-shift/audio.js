@@ -14,7 +14,8 @@ function createAudio(){
   const mk=(type,det,vol)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.detune.value=det;g.gain.value=vol;o.connect(g).connect(ef);o.start();return o};
   V.eng=[mk('sawtooth',0,.5),mk('sawtooth',14,.35),mk('square',-1200,.4)];V.ef=ef;V.eg=eg;
   V.road=loopNoise('lowpass',420,.5);V.skid=loopNoise('bandpass',1500,5);V.rain=loopNoise('highpass',2400,.4);V.roof=loopNoise('bandpass',520,.8);V.wind=loopNoise('bandpass',340,1.6);V.jet=loopNoise('highpass',1800,.5);V.traffic=loopNoise('lowpass',160,1.2);
-  const h1=ctx.createOscillator(),h2=ctx.createOscillator(),hg=ctx.createGain();h1.type=h2.type='square';h1.frequency.value=415;h2.frequency.value=349;const hf=ctx.createBiquadFilter();hf.type='lowpass';hf.frequency.value=2300;hg.gain.value=0;h1.connect(hf);h2.connect(hf);hf.connect(hg).connect(master);h1.start();h2.start();V.horn=hg}
+  const h1=ctx.createOscillator(),h2=ctx.createOscillator(),hg=ctx.createGain();h1.type=h2.type='square';h1.frequency.value=415;h2.frequency.value=349;const hf=ctx.createBiquadFilter();hf.type='lowpass';hf.frequency.value=2300;hg.gain.value=0;h1.connect(hf);h2.connect(hf);hf.connect(hg).connect(master);h1.start();h2.start();V.horn=hg;
+  const so=ctx.createOscillator(),sf=ctx.createBiquadFilter(),sg=ctx.createGain();so.type='sawtooth';sf.type='bandpass';sf.frequency.value=1100;sf.Q.value=.9;sg.gain.value=0;so.connect(sf).connect(sg).connect(master);so.start();V.siren={o:so,g:sg}}
  const env=(g,t,peak,dur,a=.008)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur)};
  function tone(hz,t,dur,vol,type='sine',slide=0,dest=master){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(hz,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,hz*slide),t+dur);env(g,t,vol,dur);o.connect(g).connect(dest);o.start(t);o.stop(t+dur+.05)}
  function burst(t,dur,vol,type,f0,f1,q=.8){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);env(g,t,vol,dur);s.connect(f).connect(g).connect(master);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)}
@@ -46,7 +47,7 @@ function createAudio(){
    set(V.rain.g.gain,live?s.rain*(s.inCar?.07:.15):0,.5);set(V.roof.g.gain,live&&s.inCar?s.rain*.16:0,.5);
    set(V.wind.g.gain,live?.012+s.wind*.07+(s.inCar?Math.min(.05,sp*.0012):0):0,.6);set(V.wind.f.frequency,260+s.wind*380+Math.sin(t*.45)*90+sp*6,.5);
    set(V.jet.g.gain,live?s.jet*.2:0,.2);set(V.traffic.g.gain,live?s.traffic*.16:0,.25);set(V.traffic.f.frequency,110+s.traffic*240,.25);
-   set(V.horn.gain,live&&hornOn?.11:0,.012);
+   set(V.horn.gain,live&&hornOn?.11:0,.012);set(V.siren.g.gain,live?(s.siren||0)*.1:0,.15);const ph=(t*.62)%1;set(V.siren.o.frequency,640+620*(ph<.5?ph*2:2-ph*2),.03);
    if(!live)return;
    /* ambience */
    if(!s.inCar&&s.walking){stepT-=dt*(s.running?2.1:1.25);if(stepT<=0){stepT=.5;burst(t,.05,s.wet>.3?.16:.09,'lowpass',s.wet>.3?2200:700+Math.random()*300,200)}}
