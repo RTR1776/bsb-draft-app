@@ -80,7 +80,7 @@
     const d=Math.hypot(x-t.x,z-t.z),[wood,leaves,far]=trees[t.kind],high=quality==='high';
     if(d>(high?670:410))continue;
     const close=d<(high?76:46)+t.kind*3;
-    temp.position.set(t.x,.025,t.z);
+    temp.position.set(t.x,t.base??.025,t.z);
     temp.scale.setScalar(t.h/9);
     temp.rotation.y=close?t.angle:Math.atan2(x-t.x,z-t.z);temp.updateMatrix();
     if(close){add(wood,t);add(leaves,t)}else add(far,t)

@@ -588,5 +588,6 @@
   }
   squareGarden();
   // INSERT BARBER
+  // INSERT NORTH
   return finishes
  }

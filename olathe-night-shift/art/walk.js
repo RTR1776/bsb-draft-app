@@ -91,7 +91,7 @@ function walkStep(dt,steer,input){
  }else if(!walk)stepDistance=.205;
  strideTime+=(moved>.00001?moved*(run?3.17:4.39)*Math.sign(speed):dt*1.81);
  stridePower=lerp(stridePower,speed?run?.748:.431:0,1-Math.exp(-dt*16));
- avatar.position.set(pos.x,inside?.157:.096,pos.z);avatar.rotation.y=pos.a;
+ avatar.position.set(pos.x,inside?.157:.096+data.north.grade(pos.x,pos.z),pos.z);avatar.rotation.y=pos.a;
  walkAnim(avatar,strideTime,stridePower);
  if(steppingOut>0){
   steppingOut=Math.max(0,steppingOut-dt*1.7);

@@ -1,5 +1,34 @@
 # Olathe Night Shift
 
+[Cross the 119th Street bridge](https://olathe-night-shift.vercel.app/#119th) · [Both roundabouts](https://olathe-night-shift.vercel.app/#nelson) · [Drive the roundabout](https://olathe-night-shift.vercel.app/#roundabout) · [Follow Prairie Rail](https://olathe-night-shift.vercel.app/#train) · [Start on Kansas Avenue](https://olathe-night-shift.vercel.app/#north)
+
+![Trail 4×4 and southbound freight over Mill Creek](art/screens/119th.jpg)
+
+## Northgate and 119th
+
+Choose **119th St** on the home screen. The guided ride follows North Kansas Avenue to Northgate, curves through the two-lane roundabout and crosses the twin spans. It returns south on Iowa Street. The full drive covers 4.61 miles. Use Nelson Road, East 120th, Woodland or Harold to explore beyond the route.
+
+Steer, accelerate, brake or tap **Take wheel** to drive the Trail 4×4. When stopped, use E or **Get out**. Tap **Resume tour** near the route to continue, or use **Routes** to switch starts. The middle control cycles through the chase, aerial and locomotive cameras. Enable **Sound** to hear the passing train. Its two engines and 30 cars follow the rail alignment independently of the truck.
+
+| At Northgate | Prairie Rail |
+| --- | --- |
+| ![Roundabout](art/screens/roundabout.jpg) | ![Freight](art/screens/freight.jpg) |
+
+### Mill Creek art
+
+The pairs below use the same game camera, route position, time of day and resolution. The gameplay renderer uses the Blender meshes directly, with a separate water shader. The geometry kit uses five shared meshes and one 256 × 256 texture. Most materials, including the train and 4×4 paint, use vertex colours.
+
+| First playable pass | Creek vegetation and cast concrete |
+| --- | --- |
+| ![Early creek](art/screens/creek-before.jpg) | ![Detailed creek](art/screens/creek-after.jpg) |
+
+Open `art/Mill-Creek.blend` in Blender 4.3. The collections hold four-metre parapet sections, limestone, sedge and prairie grass. Edit vertices in local space. Export the scene, then repack the game with the following commands.
+
+    blender -b art/Mill-Creek.blend -P art/mill_creek.py -- export
+    python art/pack.py
+
+Running the Blender script without the export argument regenerates the source scene and texture. The procedural road, bridge, sky and rolling stock are built in `art/north.js`, `art/north-map.js` and `art/rail-run.js`. The mapped linework and approximate building envelopes come from `art/north.json`. See [location notes](LOCATIONS.md).
+
 [Start outside Mike’s](https://olathe-night-shift.vercel.app/#barber) · [Try on a look](https://olathe-night-shift.vercel.app/#chair-1211) · [Play the arcade](https://olathe-night-shift.vercel.app/#arcade)
 
 ![Walking into Mike’s Barber Shop](art/screens/mikes.jpg)

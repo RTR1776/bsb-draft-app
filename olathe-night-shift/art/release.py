@@ -22,6 +22,7 @@ for src, dst in [
     copyfile(art / src, out / dst)
 bundle = out / 'Olathe-Play.zip'
 with ZipFile(bundle, 'w', compression=ZIP_DEFLATED, compresslevel=6) as z:
+    z.write(art / 'Mill-Creek.blend', 'Mill-Creek.blend')
     z.write(root / 'Start-here.txt', 'Start-here.txt')
     z.write(page, 'Olathe-Night-Shift.html')
     z.write(out / 'West-Santa-Fe.blend', 'West-Santa-Fe.blend')
