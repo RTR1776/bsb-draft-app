@@ -4,6 +4,31 @@
 
 ![Trail 4×4 and southbound freight over Mill Creek](art/screens/119th.jpg)
 
+## Johnson County Courthouse preview
+
+Open `/#court` on the preview host to start in the car on West Santa Fe at 6:44 PM. Hold **Go** or **W** to drive west. Choose **Walk to entrance** and hold **Walk** to climb the stairs. The glass doors mark the end of the playable exterior. Use `/#steps` to start on the plaza, `/#courthouse` for the viewpoint slider, or `/#library` to return to the library.
+
+| Before this pass | Courthouse preview |
+| --- | --- |
+| ![Original courthouse](comparison/court-before.jpg) | ![Curved screen and lobby](comparison/court-after.jpg) |
+| ![Driving on Santa Fe](art/screens/court-drive.jpg) | ![Courthouse plaza on foot](art/screens/court-walk.jpg) |
+
+Drag the divider on `/court.html` at dusk or in the afternoon. The two builds use the same camera at (84, 4, −196) looking toward (44, 14, −278), a 58° vertical field of view, clear skies and 1408 × 792 WebGL frames. The baseline is the Downtown Library preview at `af8c82a`. Comparison images stay outside the game download and offline cache.
+
+### Editing the courthouse
+
+Open `art/County-Courthouse.blend` in Blender 4.3. Keep the object pass names, metre scale and origin. To export mesh edits with the existing lamp and collision anchors, run these commands from the game directory.
+
+    blender -b art/County-Courthouse.blend -t 2 --python-exit-code 1 -P art/courthouse_scene.py -- export
+    python art/pack.py
+    node build-web.mjs
+    node tests/web.mjs
+    python -m http.server 8080 -d public
+
+For layout changes, edit `art/courthouse_scene.py` and run `blender -b -t 2 --python-exit-code 1 -P art/courthouse_scene.py` instead of the first line. This regenerates both the model and the anchors and **overwrites the Blender file**. Use `python art/release.py` before the web build to refresh the offline ZIP when preparing a release.
+
+The library and courthouse share a packed mesh reader and Blender exporter with per-vertex occlusion. The courthouse uses a 2.5 mm position grid. Its group has 20,562 mesh triangles with detail enabled. The measured change across Santa Fe at dusk was 13 additional draws and 7,602 additional triangles for the full scene. Both counts depend on the camera and graphics setting. The glass uses a sky approximation. Close details and then the full model switch off with distance. Weather, time and the visibility of the on-foot player follow the game simulation.
+
 ## Downtown Library preview
 
 Open `/#library` on the preview host at 6:49 PM in the game. Drag **Viewpoint** to look along the frontage, then choose **Drive here**. Accelerate to drive west on Santa Fe or use **Walk the plaza** to stand between the two pools. The car stays at the curb. The direct starts are `/#plaza` on foot and `/#coffee` at the café window. The library is an exterior stop. The reading rooms and café are visible through glass.

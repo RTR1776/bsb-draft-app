@@ -5,75 +5,18 @@ Keep the editable Blender objects organized by trade, then evaluate and batch
 their actual meshes into one small indexed stream per game material.
 """
 import bpy, random, sys
-from mathutils import Vector
 from pathlib import Path
-from collections import defaultdict
 from math import pi, sin, cos, hypot, atan2
 here = Path(__file__).parent
 bpy.ops.wm.read_factory_settings(use_empty=True)
-scene = bpy.context.scene
 rng = random.Random(260)
-origin = (242, 0, -270)
-layers = {}
-materials = {}
-parts = defaultdict(lambda: ([], [], []))
-walls, poles, jets, glows = [], [], [], []
-section = '01  Massing'
-
-def color(c):
-    if c not in materials:
-        m = bpy.data.materials.new('#%06x' % c)
-        m.diffuse_color = [((c >> n & 255) / 255) ** 2.2 for n in (16,8,0)] + [1.]
-        materials[c] = m
-    return materials[c]
-
-def xyz(p):
-    x,y,z=p
-    return (x-origin[0],origin[2]-z,y)
-
-def add(kind,c,pts,faces):
-    verts, polys, shades = parts[section,kind]
-    base = len(verts)
-    verts.extend(map(xyz,pts))
-    for f in faces:
-        polys.append(tuple(base+i for i in f))
-        shades.append(c)
-
-def panel(kind,c,*pts):
-    add(kind,c,pts,[tuple(range(len(pts)))])
-
-def box(kind,c,x,y,z,w,h,d,angle=0):
-    co,si = cos(angle),sin(angle)
-    pts = [(x+u*co-v*si,y+r,z+u*si+v*co)
-           for v in (-d*.5,d*.5) for r in (-h*.5,h*.5) for u in (-w*.5,w*.5)]
-    add(kind,c,pts,[(4,5,7,6),(1,0,2,3),(0,4,6,2),(5,1,3,7),(6,7,3,2),(0,1,5,4)])
-
-def rod(kind,c,a,b,r,n=6,r2=None):
-    start,end=Vector(a),Vector(b)
-    axis=(end-start).normalized()
-    side=axis.orthogonal().normalized()
-    up=axis.cross(side)
-    pts=[p+(side*cos(t*2*pi/n)+up*sin(t*2*pi/n))*rad
-         for p,rad in ((start,r),(end,r if r2 is None else r2)) for t in range(n)]
-    faces=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
-    if n>3:
-        faces.extend([tuple(reversed(range(n))),tuple(range(n,2*n))])
-    add(kind,c,pts,faces)
-
-def edge(kind,c,p,q,y,h,d,offset=0):
-    u,v=q[0]-p[0],q[1]-p[1]
-    angle=atan2(v,u)
-    box(kind,c,(p[0]+q[0])/2-sin(angle)*offset,y,(p[1]+q[1])/2+cos(angle)*offset,hypot(u,v),h,d,angle)
-
-def slab(kind,c,poly,y,h):
-    n=len(poly)
-    pts=[(x,y+v,z) for v in (-h/2,h/2) for x,z in poly]
-    faces=[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)]
-    faces.extend([tuple(range(n)),tuple(reversed(range(n,n*2)))])
-    add(kind,c,pts,faces)
-
-def post(x,z,r): poles.append((round(x,3),round(z,3),r))
-def barrier(x,z,w,d): walls.append((x,z,w,d))
+sys.path.insert(0,str(here.resolve()))
+from landmark_model import Block
+from export_library import export
+model=Block((242,0,-270))
+box,rod,edge,slab,panel=model.box,model.rod,model.edge,model.slab,model.panel
+barrier,post=model.barrier,model.post
+walls,poles,jets,glows=model.walls,model.poles,[],[]
 
 metal=0x273138
 trim=0xb1bcbf
@@ -119,7 +62,7 @@ for left,right,windows in [(209,242.23,[(211.7,1.13),(218.35,1.32),(221.62,1.21)
                            (256.82,274.88,[(260.1,2.32),(265.7,1.32),(269.3,1.34)])]:
     x=(right+left)/2
     width=right-left
-    section='01  Masonry and coping'
+    model.section='01  Masonry and coping'
     box('brick',0x645951,x,6.04,-295.4,width,12.1,12.3)
     box('metal',0x7f8583,x,11.91,-290.33,width-.3,.2,21.7)
     box('metal',ink,x,12.21,-290.28,width+.08,.15,22.58)
@@ -145,7 +88,7 @@ for left,right,windows in [(209,242.23,[(211.7,1.13),(218.35,1.32),(221.62,1.21)
             box('detail',0x464142,center-w*.5+i*.17,11.1,-279.58,.055,2.12,.2)
         glass((u,-279.68),(cursor,-279.68),6.51,10.04,2 if w>2 else 1,(8.9,))
         box('metal',0x7e7e77,center,6.5,-279.47,w,.08,.79)
-    section='02  Reading rooms'
+    model.section='02  Reading rooms'
     box('room',0xede2cc,x,10.22,-284.86,width-.15,.14,9.7)
     box('room',0x998365,x,6.32,-284.84,width-.18,.22,9.72)
     room(x,-279.9,width-.3,6.43,3.71)
@@ -172,7 +115,7 @@ for left,right,windows in [(209,242.23,[(211.7,1.13),(218.35,1.32),(221.62,1.21)
     box('metal',metal,x,.14,-279.64,width,.2,.3)
 
 # Four-storey glass prow, faceted in plan. The south face is off-axis.
-section='03  Creative tower'
+model.section='03  Creative tower'
 foot=[(241.85,-279.39),(245.91,-271.96),(256.76,-273.91),(257.05,-279.36),
       (255.1,-301.48),(254.91,-305.34),(239.4,-305.29)]
 box('wall',0x8a9097,247.36,10.15,-298.16,15.36,20.3,14.25)
@@ -216,7 +159,7 @@ for y,h in ((4.64,3.94),(9.54,4.08),(14.5,5.32)):
     for x,z in ((246.57,-273.77),(255.51,-275.21),(243.13,-279.45)):
         rod('room',0xcdc6b8,(x,y,z),(x,y+h,z),.205,10)
 
-section='04  Entrance and cafe'
+model.section='04  Entrance and cafe'
 for x,z in ((246.42,-273.58),(255.36,-275.18)):
     rod('wall',limestone,(x,0,z),(x,4.21,z),.22,14)
     post(x,z,.24)
@@ -275,7 +218,7 @@ for x in (257.39,258.32):
 barrier(257.85,-278.91,1.86,.85)
 
 
-section='05  Plaza and reflecting pools'
+model.section='05  Plaza and reflecting pools'
 # Gently angled basins separated by a pedestrian path. Export these same
 # closed contours for game collision rather than using box approximations.
 pools=[
@@ -308,7 +251,7 @@ for x in (230,239):
 for x in range(230,240):
     box('metal',0x8c8c83,x,15.62,-290.5,.18,.28,8.25)
 
-section='06  Park furniture'
+model.section='06  Park furniture'
 # Arbors with slatted canopies, stone seats and warm edge lights.
 for x,z,angle in ((222.17,-263.4,-.27),(256.8,-263.6,.33),(259,-243.96,-.28)):
     for dx in (-1.64,1.64):
@@ -350,7 +293,7 @@ for x,z in ((235.34,-260.15),(242.31,-246.56),(241.11,-263.64),(248.83,-267.83),
     box('light',0xffde95,x,.902,z,.201,.127,.198)
     glows.append((x,.93,z,.73))
 
-section='07  Public art'
+model.section='07  Public art'
 # Original formed stainless ribbons and a fan of coloured glass on a plinth.
 for x,z in ((270.54,-253.3),(207.5,-255.2)):
     rod('wall',limestone,(x,.08,z),(x,.435,z),1.16,12)
@@ -372,33 +315,7 @@ for x,z in ((270.54,-253.3),(207.5,-255.2)):
             rod('metal',(0xe53120,0xff8731,0x173a95,0x185482)[i//10],
                 (x,3.56,z),(x+d*cos(a),6.08-1.51*t,z+d*sin(a)),.133,4,.027)
 
-# Editable objects. Use the evaluated meshes for triangulation, shading and
-# export, including any authored modifiers. No Blender file is sent to WebGL.
-for (name,kind),(verts,faces,colors) in parts.items():
-    mesh=bpy.data.meshes.new(name+' | '+kind)
-    mesh.from_pydata(verts,[],faces)
-    mesh.validate()
-    mesh.update()
-    obj=bpy.data.objects.new(name+' | '+kind,mesh)
-    if name not in layers:
-        layers[name]=bpy.data.collections.new(name)
-        scene.collection.children.link(layers[name])
-    layers[name].objects.link(obj)
-    obj['pass']=kind
-    slots=list(dict.fromkeys(colors))
-    for c in slots:mesh.materials.append(color(c))
-    for f,c in zip(mesh.polygons,colors):
-        f.material_index=slots.index(c)
-    if kind=='glass':
-        obj.show_transparent=True
-        for m in mesh.materials:m.diffuse_color[3]=.36
-    if name.startswith('06') and kind=='wall':
-        mod=obj.modifiers.new('Stone arris','BEVEL')
-        mod.width=.038
-        mod.segments=2
-
-sys.path.insert(0,str(here.resolve()))
-from export_library import export
+model.build()
 export(dict(walls=walls,poles=poles,pools=pools,jets=jets,glows=glows))
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(here/'Downtown-Library.blend'),compress=True)

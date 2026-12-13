@@ -10,12 +10,13 @@ from pathlib import Path
 
 here=Path(__file__).resolve().parent
 
-def export(layout):
+def export(layout,asset='library',scale=512,required=('brick','wall','glass','room','water')):
     scene=bpy.context.scene
     bpy.context.view_layer.update()
     graph=bpy.context.evaluated_depsgraph_get()
     pool=defaultdict(list)
     occluders=[]
+    solids={'brick','metal','wall','room','stone','fin','pier','bench','paving'}
     for obj in list(scene.objects):
         if obj.type!='MESH' or 'pass' not in obj:continue
         k=obj['pass']
@@ -29,7 +30,7 @@ def export(layout):
         bm.verts.ensure_lookup_table()
         pool[k].append((bm,[sum(round(max(0.,min(1.,v))**(1/2.2)*255)<<shift
                              for v,shift in zip(m.diffuse_color,(16,8,0))) for m in src.materials]))
-        if k in ('brick','metal','wall','room'):
+        if k in solids:
             occluders.append(bm)
     env=bmesh.new()
     for b in occluders:
@@ -64,8 +65,8 @@ def export(layout):
             bm.verts.index_update()
             for v in bm.verts:
                 x,y,z=v.co
-                ao=exposure(v) if k in ('metal','wall','room','brick') else 255
-                vertices.extend(struct.pack('<hhhB',round(x*512),round(z*512),round(-y*512),ao))
+                ao=exposure(v) if k in solids else 255
+                vertices.extend(struct.pack('<hhhB',round(x*scale),round(z*scale),round(-y*scale),ao))
             for face in bm.faces:
                 c=colors[face.material_index]
                 if c not in palette:palette.append(c)
@@ -77,10 +78,10 @@ def export(layout):
         result[k]=[enc(vertices),enc(faces),palette]
         print(k,len(vertices)//7,'verts',len(faces),'face bytes')
     env.free()
-    if not {'brick','wall','glass','room','water'}<=result.keys():
-        raise ValueError('Open Downtown-Library.blend before exporting.')
+    if not set(required)<=result.keys():
+        raise ValueError('Open the matching Blender scene before exporting '+asset)
     bundle=dict(meshes=result,**layout)
-    (here/'library.json').write_text(json.dumps(bundle,separators=(',',':'))+'\n')
+    (here/(asset+'.json')).write_text(json.dumps(bundle,separators=(',',':'))+'\n')
 
 if __name__=='__main__':
     layout=json.loads((here/'library.json').read_text())

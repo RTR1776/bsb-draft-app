@@ -62,6 +62,8 @@ console.log('West Santa Fe', revision, 'HTML bytes', Buffer.byteLength(source), 
 
 // The review page is separate from the game and its offline precache.
 for (const name of ['library.html', 'library-before.jpg', 'library-after.jpg',
-                    'library-coffee-before.jpg', 'library-coffee-after.jpg']) {
+                    'library-coffee-before.jpg', 'library-coffee-after.jpg',
+                    'court.html', 'court-before.jpg', 'court-after.jpg',
+                    'court-day-before.jpg', 'court-day-after.jpg']) {
   copyFileSync('comparison/' + name, 'public/' + name);
 }

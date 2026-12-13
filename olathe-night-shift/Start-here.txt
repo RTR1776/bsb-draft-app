@@ -6,6 +6,14 @@ hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
 
+Johnson County Courthouse preview
+Choose Johnson County Courthouse in City tour, or add #courthouse to
+the game URL. Drive here puts you on West Santa Fe facing west. Hold
+Go or W to drive. Walk to entrance takes you onto the plaza. Hold Walk
+or W to climb the four steps. The doors mark the end of this exterior.
+Use #court to start in the car or #steps to begin on the plaza.
+County-Courthouse.blend contains the editable architecture.
+
 Downtown Library preview
 Choose City tour and find Olathe Downtown Library, or add #library to the
 page address and reload. Use Viewpoint to look along the block. Choose

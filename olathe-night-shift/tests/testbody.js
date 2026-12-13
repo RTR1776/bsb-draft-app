@@ -313,3 +313,42 @@ titleScreen();startNorth('119th');cameraUpdate(0);skyUpdate(0);
 expect(!districtLibrary.visible,'distant library must be culled');
 titleScreen();
 console.log('PASS Downtown Library curb, walking, pool collision, distance culling and',libTris,'triangles');
+
+const courthouse=scene.getObjectByName('Johnson County Courthouse • Santa Fe');
+const courtMesh=name=>courthouse.getObjectByName('Courthouse / '+name);
+const courtTris=courthouse.children.filter(o=>o.isMesh).reduce((n,o)=>n+(o.geometry.index||o.geometry.attributes.position).count/3,0);
+expect(courtTris>12000&&courtTris<28500,'courthouse geometry budget '+courtTris);
+courtMesh('pier').geometry.computeBoundingBox();
+expect(Math.abs(courtMesh('pier').geometry.boundingBox.max.y-42.672)<.003,'140 foot pier');
+expect(courtMesh('recess').geometry.attributes.position.count===34*6,'limestone openings');
+expect(courtMesh('glass').material.transparent&&!courtMesh('glass').material.depthWrite,'courthouse glass pass');
+expect(world.blocked(40,-260)&&world.blocked(26.7,-248.9)&&!world.blocked(41.83,-245),'plaza and building collision');
+for(let i=0;i<4;i++){
+ expect(Math.abs(world.courtBlock.grade(41,-249.12-i*.46)-.126*(i+1))<.001,'stair height '+i)
+}
+for(const walk of [false,true]){
+ titleScreen();visit(3);cameraUpdate(0);skyUpdate(0);
+ expect(courthouse.visible&&courtMesh('stone').visible,'missing courthouse at Santa Fe');
+ if(camera.aspect>=.93)expect(camera.position.distanceTo(new THREE.Vector3(84,4,-196))<.01,'courthouse comparison camera');
+ $('drive').click();hud();cameraUpdate(0);
+ skyUpdate(0);expect(courtMesh('detail').visible&&atCourt()&&!$('gardenWalk').hidden&&$('gardenWalk').textContent==='Walk to entrance'&&!hits(pos.x,pos.z,pos.a),'courthouse curb '+JSON.stringify(pos));
+ expect(hits(41,-250,pos.a),'vehicle blocked on steps');
+ if(!walk){
+  const firstX=pos.x;
+  keys.add('w');step(135);keys.clear();
+  expect(!curbView&&pos.x<firstX-2&&speed>0,'drive west on Santa Fe');
+ }else{
+  $('gardenWalk').click();step(3);hud();cameraUpdate(0);
+  expect(foot&&avatar.visible&&!hits(pos.x,pos.z,pos.a),'start walk on courthouse plaza');
+  keys.add('w');step(525);cameraUpdate(.25);
+  expect(pos.z< -251&&avatar.position.y>.59&&avatar.visible&&camera.position.y>1.54,'walk up four steps');
+  step(445);keys.clear();cameraUpdate(.25);
+  expect(pos.z> -258&&pos.z< -256&&avatar.visible,'vestibule collision '+JSON.stringify(pos));
+  keys.add('s');step(665);keys.clear();
+  expect(avatar.position.y<.12&&pos.z> -246,'return to level plaza');
+ }
+}
+titleScreen();startNorth('119th');cameraUpdate(0);skyUpdate(0);
+expect(!courthouse.visible,'distant courthouse must be culled');
+titleScreen();
+console.log('PASS Courthouse, drive, foot, steps, doors, distance culling and',courtTris,'triangles');

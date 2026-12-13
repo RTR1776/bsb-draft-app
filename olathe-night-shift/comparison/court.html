@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Johnson County Courthouse · Olathe Night Shift</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b131e;color:#fff6e4;font:16px/1.4 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:clamp(20px,4vw,46px) clamp(16px,4vw,46px)}
+header,footer,nav,.toggle{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer{justify-content:space-between}
+h1{margin:.1em 0 .22em;font-size:clamp(2rem,5vw,3.65rem);line-height:1.08;letter-spacing:-.047em}
+small,figcaption{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#ffc674}
+p{margin:5px 0;color:#c5d0d8;font-size:.94rem}
+button,a{border:1px solid #627183;color:#fffbf4;border-radius:8px;background:#111d2a;padding:11px 17px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:#273748;border-color:#ffce81;color:#ffd293}
+a:first-child{background:#ffbf65;color:#121922;border-color:#ffbf65}
+a:hover,button:hover{filter:brightness(1.15)}
+figure{--split:40%;position:relative;margin:22px 0 16px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222c3d;isolation:isolate}
+figure:focus-within{outline:2px solid #ffcb81;outline-offset:4px}
+img{width:100%;height:auto;display:block;position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figcaption{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between}
+span{background:#0b1523db;color:white;padding:.46em .8em;border-radius:5px}
+span:last-child{color:#ffcc7b}
+input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+i{position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 12px #172031}
+i::before{content:"↔";font:700 23px/1 system-ui;display:grid;place-items:center;background:#f9f7ee;border-radius:50%;height:39px;width:39px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#101925}
+@media(max-width:650px){.toggle{margin-top:6px}button,a{font-size:.88rem;padding:10px 12px}p{font-size:.87rem}figcaption{font-size:.6rem;inset:8px 8px auto}figure{margin:16px 0}nav{margin-top:8px}i::before{height:32px;width:32px}}
+</style></head>
+<body><main>
+<header>
+<div><small>OLATHE NIGHT SHIFT &nbsp; / &nbsp; SANTA FE</small>
+<h1>Johnson County Courthouse</h1>
+<p>Drag across the scene to compare the two gameplay captures.</p></div>
+<div class="toggle" aria-label="Choose the time of day" role="group">
+<button aria-pressed="true" data-view="dusk">Dusk</button>
+<button aria-pressed="false" data-view="day">Afternoon</button>
+</div></header>
+<figure>
+<img id="current" src="court-after.jpg" alt="Courthouse with the curved limestone screen and glass lobby">
+<img id="old" src="court-before.jpg" alt="Courthouse before the new model">
+<figcaption><span>BEFORE</span><span>PREVIEW</span></figcaption>
+<i aria-hidden="true"></i>
+<input type="range" id="split" value="40" min="0" max="100" aria-label="Percentage showing the previous version">
+</figure>
+<footer><div><p>Same camera and clear skies at <time id="time">6:44 PM</time> in the game.</p><p>1408 × 792 &nbsp;·&nbsp; Controls hidden for comparison</p></div>
+<nav aria-label="Start the game">
+<a id="play" href="./#court">Drive on Santa Fe →</a>
+<a href="./#steps">Walk to entrance</a>
+<a href="./#courthouse">View from across the street</a>
+<a href="./#library">Library</a>
+</nav></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+get('split').oninput=e=>document.querySelector('figure').style.setProperty('--split',e.target.value+'%');
+for(const btn of document.querySelectorAll('button'))btn.onclick=()=>{
+ for(const button of document.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===btn));
+ const day=btn.dataset.view==='day',prefix=day?'court-day-':'court-';
+ get('current').src=prefix+'after.jpg';
+ get('old').src=prefix+'before.jpg';
+ get('time').textContent=day?'5:10 PM':'6:44 PM';
+};
+</script></body></html>
