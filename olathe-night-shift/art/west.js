@@ -247,7 +247,7 @@
    }
    // The split approaches flare at Marion and Parker. Add dedicated lane arrows.
    for(const s of segments){
-    if(!s.road.oneway||s.a[0]> -1002||s.len<16)continue;
+    if(s.road.extension||!s.road.oneway||s.a[0]> -1002||s.len<16)continue;
     const u=s.dx/s.len,v=s.dz/s.len,a=Math.atan2(u,v);
     for(const k of [-1,1])for(let j=2;j<s.len-1;j+=10)strip(s,.121,.098,0xe5dfcb,architecture,j,Math.min(j+3,s.len),k*s.w/6);
     if(s.len>42)for(const k of [-1,0,1]){
@@ -508,3 +508,4 @@
    }
   }
   westEnd();
+  // INSERT HEDGE

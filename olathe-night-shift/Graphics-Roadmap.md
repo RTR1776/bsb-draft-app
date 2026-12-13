@@ -1,5 +1,13 @@
 # Olathe Night Shift | Graphics roadmap
 
+## After Hours live renderer
+
+The game now uses a local reflection cube for the car, sampled contact shading where depth textures are available, a reduced-resolution bloom pass and colour grading. A lower chase camera frames the rear fascia and street. The moving reflection uses simplified buildings, trees and light posts. Wet pavement and the downtown shop glass still use the separate high-quality reflection passes. The renderer culls static geometry by district and caps the number of pixels it shades per frame.
+
+The next improvements toward the Cycles reference are light maps for stationary interiors, higher-detail material textures for visible storefronts and measured frame times on a real phone and a laptop. Match the camera position and sun angle for every comparison. Always capture the playable scene separately from the title artwork.
+
+## Original milestones
+
 **First milestone** — Drive east on Santa Fe from Cherry past the library to Water at dusk, then repeat in rain after dark. The driver should recognize the block without a map label, see the car reflected in shop glass and read the turn before reaching it. Preserve the six gates, original jobs and touch controls.
 
 ## Park and Cherry progress

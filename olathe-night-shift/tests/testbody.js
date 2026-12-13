@@ -36,7 +36,7 @@ runLap();
 startCircuit();step(300);console.log('ghost',ghost.visible,ghost.position);step(60);expect(ghost.visible,'missing ghost');const best=saved.best[circuit.name];step(90*121);expect(modal==='result'&&saved.cash===500&&saved.best[circuit.name]===best,'timeout failed');
 weather='Rain';skyUpdate(0);runLap();expect(saved.cash===1000&&saved.best[circuit.name]===Math.min(...laps),'bad best');
 titleScreen();$('free').click();toggleFoot();expect(foot,'exit');toggleFoot();expect(!foot,'enter');
-expect(places.length===41,'local listings');
+expect(places.length===47,'local listings');
 expect(world.clockHands.length===8,'county clock');
 expect(world.blocked(-36,190)&&world.blocked(6,166)&&!world.blocked(5,174),'avenue footprint');
 expect(world.blocked(13.033,-182.24)&&world.blocked(44,-184)&&!world.blocked(15,-175.11),'square collision');
@@ -182,4 +182,25 @@ for(let i=0;i<90*86&&chase;i++){
 expect(modal==='pursuit'&&saved.parker>30&&saved.parker<70&&pos.x< -1227&&closeCalls>60,'west pursuit finish');
 expect(patrols.every(p=>!p.obj.visible)&&crossingTraffic.every(o=>!o.visible),'pursuit cleanup');
 startCircuit();titleScreen();expect(crossingTraffic.every(o=>!o.visible),'opposing traffic leaked');
-console.log('PASS 41 stops, glass, collision, repair, capture & Parker run',saved.parker);
+console.log('PASS 47 stops, glass, collision, repair, capture & Parker run',saved.parker);
+
+titleScreen();startWalk();expect(!hits(pos.x,pos.z,pos.a),'parked start');
+interact();expect(foot&&avatar.visible&&avatar.userData.body.isSkinnedMesh&&avatar.userData.body.skeleton.bones.length===15,'walkable character');
+expect(!walkSolid(-31.55,205.2)&&world.blocked(-31.77,205.2),'door restricted to pedestrians');
+expect(walkSolid(-39,207)&&walkSolid(-39,204.5)&&walkSolid(-49,206),'interior fixtures');
+interact();step(90*14);cameraUpdate(0);skyUpdate(.2);hud();
+expect(atCabinet()&&!walkingTo.length,'entry and folding tables');
+interact();expect(round&&modal==='comet','cabinet');
+round.x=round.stars[0].x;round.y=round.stars[0].y;castLight();
+expect(round.score===100&&round.hits===1,'arcade scoring');swapComet();expect(round.gun===1,'arcade mode');
+round.time=.015;cometFrame(.03);expect(round.over&&saved.comet===100,'arcade high score');leaveComet();
+$('turnBack').click();step(90*18);hud();
+console.log('return',pos,walkingTo.length);
+expect(!inShop()&&foot&&!walkingTo.length&&Math.hypot(pos.x-car.position.x,pos.z-car.position.z)<4.4,'walk out');interact();expect(!foot,'drive away');
+startHedge();expect(gpsDistance>1850&&gpsDistance<1990&&!hits(pos.x,pos.z,pos.a),'beyond Parker');
+const westPart=westbound.filter(s=>s.road.extension);
+for(const s of westPart)for(let i=0;i<s.len-1;i+=1.5){
+ const a=i/s.len;
+ expect(!hits(s.a[0]+a*s.dx,s.a[1]+a*s.dz,Math.atan2(s.dx,s.dz)),'westbound clearance at '+Math.round(s.a[0]+a*s.dx));
+}
+startHedge(true);expect(gpsDistance>3000&&gpsDistance<3195,'full west drive');console.log('PASS After Hours, arcade, return to car and west route',gpsDistance);

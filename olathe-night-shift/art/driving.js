@@ -535,7 +535,19 @@ function damageHUD(){
 $('orbitDamage').oninput=()=>{inspectionAngle=Number($('orbitDamage').value)*Math.PI/180;cameraSnap=true;cameraUpdate(0);cameraSnap=true};
 $('inspect').onclick=inspectDamage;$('unfreeze').onclick=close;$('repeat').onclick=impactDemo;
 $('restore').onclick=()=>{close();restoreCity();speed=0;toast('Car and buildings restored')};
-$('pursuit').onclick=()=>startWest(true);$('cruise').onclick=()=>startWest(false);
+$('pursuit').onclick=()=>startWest(true);$('cruise').onclick=westMenu;
+$('afterHours').disabled=false;
+function westMenu(){
+ panel('west','West Santa Fe','<p>Drive at sunset through Rolling Ridge and past Olathe West. Turn around at Persimmon Drive or head back through downtown.</p><div class="actions"><button class="primary" id="fullWest">Full sunset drive</button><button id="beyond">Start at Parker</button><button id="originalWest">Drive to Parker</button></div>');
+ $('fullWest').onclick=()=>startHedge(true);$('beyond').onclick=()=>startHedge();$('originalWest').onclick=()=>startWest(false)
+}
+function startHedge(full=false){
+ startWest(false);
+ if(!full){Object.assign(pos,{x:-1242,z:-257.56,a:-1.584});lastSafe={...pos};syncCar()}
+ minutes=1091;weather='Clear';cameraSnap=true;
+ setTarget({name:'Persimmon Drive',stop:nearFrom(-3148,-255,westbound)});hud();
+ toast(full?'West on Santa Fe • 1.9 mi':'Beyond Parker • continue to Persimmon Drive')
+}
 $('pursuit').disabled=$('cruise').disabled=$('impactTest').disabled=false;
 $('impactTest').onclick=impactDemo;
 

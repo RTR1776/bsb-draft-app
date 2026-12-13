@@ -1,12 +1,27 @@
 OLATHE NIGHT SHIFT
-West Santa Fe | Two-player challenge
+After Hours | Pass-and-play challenge
 
 Unzip this folder. Open Olathe-Night-Shift.html in a desktop browser with
 hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
 
-First run
+Play Neon Comet together
+Choose After hours. At the curb, press E or tap Get out. Press E again
+or tap Walk inside. The door slides open as you approach. Use C for the
+first-person view. You can take over the walk at any time with WASD.
+
+Press E or tap Play Neon Comet at the cabinet. Tap a star to start a
+30-second round. Pulse earns double points and Prism covers a wider
+area. Switch with Q or the on-screen button. Finish a round, then hand
+over the controls and see who can beat the local high score. Choose
+Exit, Walk out and Get in to head back to the street.
+
+Westbound
+Choose Drive west for the full 1.9-mile sunset run to Persimmon Drive,
+a start at Parker, or the original drive to Parker.
+
+Crash challenge
 Choose Impact test. Hold W, Up or Go. After the first hit, drag the slider
 in the 3D view to inspect the car and building. Try a different angle with
 Retry. Repair all restores both.

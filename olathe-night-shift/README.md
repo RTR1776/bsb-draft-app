@@ -1,6 +1,20 @@
 # Olathe Night Shift
 
-The West Santa Fe edition of an original browser driving game set in downtown Olathe, Kansas.
+Explore downtown Olathe, Kansas by car or on foot in the After Hours edition.
+
+[Start at the laundromat](https://olathe-night-shift.vercel.app/#walk) · [Full sunset drive](https://olathe-night-shift.vercel.app/#sunset) · [Beyond Parker](https://olathe-night-shift.vercel.app/#hedge) · [Neon Comet](https://olathe-night-shift.vercel.app/#arcade)
+
+![Parking at the laundromat](art/screens/curbside.jpg)
+
+**First visit.** Press E or tap **Get out**, then **Walk inside**. Follow the aisle to the cabinet. Steer to take over the guided walk, drag to look around or press C for first person. At the cabinet, choose **Play Neon Comet**. Click or tap the stars for 30 seconds. Q switches between the Pulse and Prism light guns. The wider Prism burst can clear several stars. Pulse scores double. The cabinet keeps the best result in this browser. Select **Exit**, **Walk out**, then **Get in** to drive away.
+
+The fictional arcade only works in the cabinet. Xtreme Suds & Spin is the first full walk-in interior. The gameplay cameras follow the same 3D character outside and inside. The overhead fallback runs if WebGL is unavailable.
+
+| Inside the laundry | Sunset on Santa Fe |
+| --- | --- |
+| ![After Hours](art/screens/after-hours.jpg) | ![Olathe View Road](art/screens/olathe-view.jpg) |
+
+These images show the Three.js game scene with the interface hidden. They were captured using software-rendered OpenGL ES. The Blender studies are separate downloads.
 
 [Play on Vercel](https://olathe-night-shift.vercel.app/) · [Impact test](https://olathe-night-shift.vercel.app/#impact) · [Police pursuit](https://olathe-night-shift.vercel.app/#pursuit) · [Classic](https://olathe-night-shift.vercel.app/classic.html)
 
@@ -28,7 +42,7 @@ The build extracts the packed images into content-addressed files. The page load
 
 ## West Santa Fe
 
-Choose **Drive to Parker** for a marked westbound route or **Police pursuit** for the timed version. The second starts in evening rain with two patrol cars and oncoming traffic. Accelerate to start the timer. The game records the quickest successful run in browser storage. The chase ends after 85 seconds or 3.5 seconds at low speed with a unit nearby. Use **Sound** for the sirens. The rear camera is available on wider WebGL displays.
+Choose **Drive west** for the full sunset route to Persimmon Drive, a start at Parker, or the original marked route to Parker. Choose **Police pursuit** for the timed run to Parker. The pursuit starts in evening rain with two patrol cars and oncoming traffic. Accelerate to start the timer. The game records the quickest successful run in browser storage. The chase ends after 85 seconds or 3.5 seconds at low speed with a unit nearby. Use **Sound** for the sirens. The rear camera is available on wider WebGL displays.
 
 **Impact test** puts the car on South Kansas Avenue. Hold W or Go. Contact will pause the scene for inspection. Drag the camera slider in 3D and choose **Retry** to try a different angle. Use **Repair all** for a fresh car and city. You can also inspect with I while driving. Wall marks, broken windows, debris, vehicle dents, steering pull and speed loss reflect impact location and speed. The structural walls remain solid. Damage resets on a fresh event or return to the title screen.
 
