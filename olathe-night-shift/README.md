@@ -12,8 +12,8 @@ For the interactive comparison open `/library.html`. These are 1440 × 810 WebGL
 
 | Shipped 119th Street release | Library preview |
 | --- | --- |
-| ![Santa Fe before](art/screens/library-before.jpg) | ![Santa Fe with the new library](art/screens/library-after.jpg) |
-| ![Café before](art/screens/library-coffee-before.jpg) | ![New entrance and café](art/screens/library-coffee-after.jpg) |
+| ![Santa Fe before](comparison/library-before.jpg) | ![Santa Fe with the new library](comparison/library-after.jpg) |
+| ![Café before](comparison/library-coffee-before.jpg) | ![New entrance and café](comparison/library-coffee-after.jpg) |
 
 | Drive here | Walk the plaza |
 | --- | --- |
