@@ -1,8 +1,10 @@
 # Olathe Night Shift
 
-The North Cherry edition of an original browser driving game set in downtown Olathe, Kansas.
+The West Santa Fe edition of an original browser driving game set in downtown Olathe, Kansas.
 
-This directory is the root of the Olathe Night Shift Vercel project. The surrounding baseball application is independent. North Cherry is the default game. Choose **Classic · Taxi & pursuit** on the home screen for the [original game](CLASSIC.md), preserved at `classic.html`. Both editions use the original browser save key. When changing cached assets, bump the version in `sw.js`.
+[Play on Vercel](https://olathe-night-shift.vercel.app/) · [Impact test](https://olathe-night-shift.vercel.app/#impact) · [Police pursuit](https://olathe-night-shift.vercel.app/#pursuit) · [Classic](https://olathe-night-shift.vercel.app/classic.html)
+
+This folder is the root of the Olathe Night Shift Vercel project. It runs independently of the baseball app at the repository root. The web build includes the original [Classic taxi and pursuit game](CLASSIC.md) and the installable web app.
 
 Open `index.html` in a WebGL browser or serve the folder with `python3 -m http.server 8000` and visit http://localhost:8000. The game is self-contained. Scores and best laps use browser storage.
 
@@ -12,23 +14,87 @@ See [Graphics roadmap](Graphics-Roadmap.md) for the proposed upgrade and validat
 
 Map data © OpenStreetMap contributors, ODbL 1.0. See [copyright and licensing](https://www.openstreetmap.org/copyright). Map credits and data export are available in the game. Includes Three.js under the MIT license.
 
-## North Cherry and East Park
+## Vercel build
 
-Choose **Downtown tour** to see County Square Commons, Cherry Place and the Park-Cherry tower. Drag **Viewpoint** to move around the first eight stops. Use the arrows to move between places. Select the clock for rain, daylight and night. **Drive here** begins driving near the current stop. **Free drive** starts on East Park Street facing west. The race still begins on Santa Fe.
+Run these commands from `olathe-night-shift`. The web build only needs Node.js. The simulation tests also need @napi-rs/canvas.
+
+    node build-web.mjs
+    GAME_FILE=public/index.html node tests/check.js
+    python3 -m http.server 8000 --directory public
+
+To work on the two largest Blender scenes after cloning, run `python3 art/bundles.py` once. It joins the pieces in `bundles/`, validates each SHA-256 and restores the editable projects to `art/`. The Vercel build automatically produces the complete scene and offline ZIP for players.
+
+The build extracts the packed images into content-addressed files. The page loads tour stills on demand. The service worker saves the main game, tree textures, cover, Classic mode and viewed stills for offline use. The ZIP and Blender files are separate user-initiated downloads. The portable edition keeps the images embedded. Use `python3 art/release.py` to refresh the standalone HTML and downloads when game content changes, then rebuild the web edition.
+
+## West Santa Fe
+
+Choose **Drive to Parker** for a marked westbound route or **Police pursuit** for the timed version. The second starts in evening rain with two patrol cars and oncoming traffic. Accelerate to start the timer. The game records the quickest successful run in browser storage. The chase ends after 85 seconds or 3.5 seconds at low speed with a unit nearby. Use **Sound** for the sirens. The rear camera is available on wider WebGL displays.
+
+**Impact test** puts the car on South Kansas Avenue. Hold W or Go. Contact will pause the scene for inspection. Drag the camera slider in 3D and choose **Retry** to try a different angle. Use **Repair all** for a fresh car and city. You can also inspect with I while driving. Wall marks, broken windows, debris, vehicle dents, steering pull and speed loss reflect impact location and speed. The structural walls remain solid. Damage resets on a fresh event or return to the title screen.
+
+**Build together** includes the local license plate editor, a downloadable Blender study and an offline game kit. The title illustration, selected 2D tour views and the 2D impact study are Cycles renders of exported geometry. 3D driving uses Three.js. See [the starter guide](Start-here.txt) for a two-person challenge.
+
+Direct links include `#west`, `#pursuit`, `#impact`, `#build`, `#laundry`, `#homes`, `#park` and `#parker`.
+
+## South Kansas Avenue, North Cherry and East Park
+
+Choose **City tour** to see Olathe Group AA at 222 S Kansas Avenue, County Square Commons, Cherry Place and the Park-Cherry tower. Drag **Viewpoint** to move around the first 23 stops and the 11 West Santa Fe stops. Use the arrows to move between places. Select the clock for rain, daylight and night. **Drive here** begins driving near the current stop. **Free drive** starts on East Park Street facing west. The race still begins on Santa Fe.
 
 Pedestrians use articulated arm and leg movement. Running lights and lamp halos follow moving cars. Street lamp reflections follow the height of each fixture.
 
-The corner model has a layered slate roof, arched windows, limestone details, awnings, lanterns, brick paving and evening lights. Street frontage positions are approximate. A browser without WebGL uses the district map fallback.
+The corner model has a layered slate roof, arched windows, limestone details, awnings, lanterns, brick paving and evening lights. Street frontage positions are approximate. Open the game with `#olathe-group` to go directly to the house. Browsers without WebGL show Blender views at the 15 Kansas Avenue and square stops. Driving and the other stops use the district map in that mode.
+
+## From 222 to Johnson County Square
+
+At the house, choose **Drive to JOCO**. Follow Kansas Avenue past Loula Street and Park Street to the art garden. Stop in the amber marker. **Walk to JOCO** moves the player from the street to the letters and leaves the car on Kansas Avenue. You can also start on foot with **Walk here** from any of the three square stops.
+
+Direct links include `#olathe-group`, `#kansas-avenue` (the barber shop), `#square` (the performance lawn), and `#joco` (the letters). The street changes from South Kansas Avenue to North Kansas Avenue at Park. There is no through road across the green.
 
 ## Graphics settings
 
-Start a circuit to drive east along Santa Fe. Visit the library from Downtown tour. Use the clock to try rain at night. In WebGL mode use Pause → Graphics to switch between High (planar reflections, headlight shadows) and Balanced (skyline cubemap, reduced rendering resolution and draw distance). Touch devices default to Balanced.
+Start a circuit to drive east along Santa Fe. Visit the library from City tour. Use the clock to try rain at night. In WebGL mode use Pause → Graphics to switch between High (planar reflections, headlight shadows) and Balanced (skyline cubemap, reduced rendering resolution and draw distance). Touch devices default to Balanced.
 
-See [location notes](LOCATIONS.md) for public address sources and the limits of the modeling. Use Map & Credits on the title screen for the seventeen-stop directory. The skyline cubemap is generated. The road and storefront reflection passes in High use the current scene.
+See [location notes](LOCATIONS.md) for public address sources and the limits of the modeling. Use Map & Credits on the title screen for the 41-stop directory. The skyline cubemap is generated. The road and storefront reflection passes in High use the current scene.
 
 The game remains a single offline HTML document. Search for cityWorld, groundShader, afterglow, mirrorSetup and renderDistrict to locate the rendering code. No build step is needed.
 
 ## Blender
+
+The West Santa Fe scene contains metric geometry and numbered cameras for the houses, businesses, park and intersection. Edit `art/west-map.json`, `art/west.js`, `art/laundry.js` and `art/driving.js` to update the game. Use the following commands from the repository root with Node.js, @napi-rs/canvas, Blender 4.3 and ImageMagick available.
+
+    python3 art/pack.py
+    node art/export_corner.js --west
+    SAMPLES=20 blender -b art/Trees.blend -P art/create_corner.py
+    for n in 18 {30..40}; do convert build/corner/west$n.png -quality 86 art/ave$n.webp; done
+    convert build/corner/west88.png -quality 90 art/west-cover.webp
+    node art/export_corner.js --impact
+    SHOTS=85 SAMPLES=23 blender -b art/Trees.blend -P art/create_corner.py
+    convert build/corner/west85.png -quality 90 art/impact.webp
+    python3 art/release.py
+
+The release script re-packs the single HTML file, copies the West Santa Fe assets into dist and verifies the offline ZIP. The impact export runs the simulation through a glass collision. It renders from a separate scratch scene. Regenerate the West Santa Fe shots after updating the older Kansas Avenue views to keep the new laundry image.
+
+**art/Kansas-Avenue.blend** opens at the JOCO letters. The other cameras cover the storefronts, stage, History Plaza and aerial view. These are Cycles studies of the game meshes, with separate lighting and background planting. Edit `art/kansas-avenue.js` to change the game. To regenerate the avenue and its fallback views, run the following commands from the project root.
+
+    python3 art/pack.py
+    node art/export_corner.js --avenue
+    blender -b art/Trees.blend -P art/create_corner.py
+    for n in 1 {17..29}; do convert build/corner/ave$n.png -quality 85 art/ave$n.webp; done
+    python3 art/pack.py
+    cp index.html dist/index.html
+    cp art/Kansas-Avenue.blend dist/
+    cp art/ave27.webp dist/JOCO.webp
+
+You can select a subset of camera numbers with the environment variable `SHOTS=27,28` and set `SAMPLES=22` for a longer render. The front-end reads only the packed HTML.
+
+Open **art/Olathe-Group-AA.blend** to inspect the house from the avenue, porch or front elevation. The editable game model lives in `art/olathe-group.js`. To refresh the house and map-mode still, run these commands from the project root. Use a copy to preserve any manual edits to the generated scene.
+
+    python3 art/pack.py
+    node art/export_corner.js --house
+    blender -b art/Trees.blend -P art/create_corner.py
+    convert build/corner/Olathe-Group-AA.png -quality 90 art/olathe-group.webp
+    python3 art/pack.py
+    cp index.html dist/index.html
 
 Open **art/North-Cherry.blend** in Blender 4.3 or later. Press F12 to render the scene. The five numbered cameras show North Cherry, the intersection, yarn shop, gallery and bakery. Select another camera in the Outliner and use Ctrl + Numpad 0 to switch. The geometry is grouped by location in the Outliner. Game geometry and the Blender scene share a metre scale. Camera framing, road material, background vegetation and lighting differ in the offline Cycles render.
 

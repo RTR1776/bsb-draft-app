@@ -1,8 +1,38 @@
-const cacheName='olathe-night-shift-north-cherry-v4';
-const files=['./','index.html','classic.html','style.css','three.min.js','vehicles.js','fleet.js','atmosphere.js','audio.js','world.js','network.js','game.js','map.json','map-credits.txt','app.webmanifest','icon-192.png','icon-512.png','three-LICENSE.txt'];
-self.addEventListener('install',event=>{event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('olathe-night-shift-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;event.respondWith(caches.open(cacheName).then(async cache=>{const cached=await cache.match(event.request);if(event.request.mode==='navigate'){
-  try{const live=await fetch(event.request);if(live.ok)return live}catch{}
-  return cached||await cache.match(event.request,{ignoreSearch:true})||await cache.match('./')
- }if(cached)return cached;try{return await fetch(event.request)}catch(e){if(event.request.mode==='navigate')return await cache.match('./');throw e}}))});
+// The web build supplies revision, core and classic. Keep large downloads on demand.
+const prefix = 'olathe-night-shift-';
+const cacheName = prefix + revision;
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  await cache.addAll(core.map(path => new Request(new URL(path,self.location),{cache:'reload'})));
+  // Preserve the earlier standalone Classic game offline as well.
+  await cache.addAll(classic);
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await Promise.all((await caches.keys()).filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)));
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const request = event.request, url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const page = ['/', '/index.html', '/classic.html'].includes(url.pathname);
+  const asset = url.pathname.startsWith('/media/') || classic.includes(url.pathname.slice(1));
+  if (!page && !asset) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    if (page) {
+      try {
+        const response = await fetch(request);
+        if (response.ok) return response;
+      } catch {}
+      return (await cache.match(url.pathname === '/classic.html' ? './classic.html' : './')) || Response.error();
+    }
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok && url.pathname.startsWith('/media/')) {
+      try { await cache.put(request, response.clone()); } catch {}
+    }
+    return response;
+  })());
+});

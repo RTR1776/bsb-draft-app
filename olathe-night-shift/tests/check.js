@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),{createCanvas}=require('@napi-rs/canvas');
 const assert=require('node:assert/strict');
-const scripts=[...fs.readFileSync('index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+const scripts=[...fs.readFileSync(process.env.GAME_FILE||'index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 scripts.forEach((s,i)=>new vm.Script(s,{filename:'script'+i}));
 console.log('Compiled',scripts.length,'scripts');
 const els={},events={},store={};
