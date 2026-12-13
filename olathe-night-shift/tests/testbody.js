@@ -36,15 +36,20 @@ runLap();
 startCircuit();step(300);console.log('ghost',ghost.visible,ghost.position);step(60);expect(ghost.visible,'missing ghost');const best=saved.best[circuit.name];step(90*121);expect(modal==='result'&&saved.cash===500&&saved.best[circuit.name]===best,'timeout failed');
 weather='Rain';skyUpdate(0);runLap();expect(saved.cash===1000&&saved.best[circuit.name]===Math.min(...laps),'bad best');
 titleScreen();$('free').click();toggleFoot();expect(foot,'exit');toggleFoot();expect(!foot,'enter');
-expect(places.length===17,'local listings');
+expect(places.length===41,'local listings');
+expect(world.clockHands.length===8,'county clock');
+expect(world.blocked(-36,190)&&world.blocked(6,166)&&!world.blocked(5,174),'avenue footprint');
+expect(world.blocked(13.033,-182.24)&&world.blocked(44,-184)&&!world.blocked(15,-175.11),'square collision');
 expect(people.length>=3&&avatar.userData.limbs.every(x=>x.knee&&x.elbow),'pedestrian rig');
 expect(world.lamps.some(l=>l.h===4.35)&&fleetGeo.drawRange.count>0,'street and traffic lamps');
 expect(tourOrder.length===places.length&&new Set(tourOrder).size===places.length,'invalid tour order');
 titleScreen();$('explore').click();
-expect(places[visiting].name==='County Square Commons'&&!playerCar.visible,'first tour location');
+expect(places[visiting].name==='Olathe Group AA'&&!playerCar.visible,'first tour location');
+expect(places[2].building===451&&world.blocked(9,191)&&world.blocked(1.39,195.33),'house or sign collision');
+expect(!world.blocked(-7.6,192.15),'sidewalk blocked');
 for(let j=0;j<places.length;j++){
  expect(visiting===tourOrder[j],'tour traversal');
- if(j<8){
+ if(j<23||visiting>=30){
   let first,lastPoint;
   for(let degrees=-100;degrees<=100;degrees+=10){
    $('angle').value=degrees;$('angle').oninput();cameraUpdate(0);
@@ -72,8 +77,19 @@ for(let i=0;i<places.length;i++){
  expect(visiting===i&&!modal&&camera.position.toArray().every(Number.isFinite)&&Number.isFinite(camera.fov),'tour camera');
  expect(!world.blocked(camera.position.x,camera.position.z),'camera inside a building at '+i);
  expect(places[i].target.stop.seg.name===places[i].road,'wrong street');
- $('drive').click();console.log('tour',i,playing,visiting);expect(playing&&playerCar.visible&&!hits(pos.x,pos.z,pos.a),'failed to drive from tour')
+ $('drive').click();if(i===2){console.log('JOCO route',gpsDistance);expect(route.some(p=>p.z< -50&&p.x< -10)&&target===places[27].target&&gpsDistance>360&&gpsDistance<390&&route.every(p=>p.x< -12)&&Math.cos(pos.a)<-.96,'Park Street connection')}
+ if(places[i].walk)expect(foot&&avatar.visible&&Math.hypot(pos.x-places[i].x,pos.z-places[i].z)<35,'walking entry '+i);
+ console.log('tour',i,playing,visiting);expect(playing&&playerCar.visible&&!hits(pos.x,pos.z,pos.a),'failed to drive from tour')
 }
+titleScreen();visit(2);$('drive').click();
+for(let z=186;z> -182;z-=2){
+ const p=nearFrom(-17,z,segments.filter(s=>s.name.endsWith('Kansas Avenue')));
+ expect(!world.blocked(p.x+2,z),'obstructed approach '+z)
+}
+Object.assign(pos,{x:-12.2,z:-181.2,a:Math.PI});syncCar();step(45);hud();
+expect(!target&&!$('gardenWalk').hidden,'JOCO arrival');
+$('gardenWalk').click();expect(foot&&!hits(pos.x,pos.z,pos.a)&&pos.z< -170,'art garden footpath');
+titleScreen();
 const trees=name=>scene.children.filter(o=>o.name===name);
 const instances=name=>trees(name).reduce((n,o)=>n+o.count,0);
 expect(world.treeSpots.length>500&&trees('Leaves').length===3,'tree inventory');
@@ -114,3 +130,56 @@ const mark=renders.length;quality='balanced';renderDistrict();expect(renders.len
 expect(playerCar.userData.wheels.length===4,'wheel count');step(280);keys.add('w');keys.add('a');step(10);
 expect(playerCar.userData.wheels.some(w=>w.rotation.y!==0&&w.rotation.x!==0),'steering');
 console.log('PASS graphics and rendering state')
+
+titleScreen();
+$('build').click();$('plateText').value='KC test35!';$('fitPlate').click();
+expect(saved.plate==='KC TEST35','plate editor');
+const originalCarBody=playerCar.userData.shell.geometry;
+$('impactTest').click();skyUpdate(0);
+expect(demo&&!hits(pos.x,pos.z,pos.a),'impact test entrance');
+keys.add('w');step(183);keys.clear();
+expect(lastStrike?.glass&&marks.length===1&&debris.length>10,'glass contact');
+const damaged=world.breakables.filter(b=>b.broken);
+expect(damaged.length===1&&!damaged[0].pane.visible,'only the struck pane should break');
+const deformed=playerCar.userData.shell.geometry.attributes.position.array,pristine=originalCarBody.attributes.position.array;
+expect(wear()>.1&&deformed.some((n,i)=>n!==pristine[i])&&deformed.every(Number.isFinite),'localized dent');
+for(let i=0;i<8;i++)draw(last+33);
+expect(modal==='inspect','automatic impact camera');
+$('orbitDamage').value=-136;$('orbitDamage').oninput();expect(camera.position.toArray().every(Number.isFinite),'orbit');
+$('restore').click();
+expect(!modal&&!wear()&&playerCar.userData.shell.geometry===originalCarBody&&!marks.length&&!debris.length&&damaged[0].pane.visible,'impact reset');
+const ordinaryPane=world.breakables.find(b=>b.obj&&b.pos.x< -250&&b.pos.y<2.5);
+expect(ordinaryPane,'west breakable windows');
+let facade={x:ordinaryPane.pos.x,z:ordinaryPane.pos.z,nx:Math.sin(ordinaryPane.angle),nz:Math.cos(ordinaryPane.angle),type:'wall'};
+expect(damageFacade(facade,.77,false)&&ordinaryPane.broken,'district pane');
+const matTest=new T.Matrix4();ordinaryPane.obj.getMatrixAt(ordinaryPane.i,matTest);
+expect(matTest.elements[13]<-10,'district pane removal');
+restoreCity();ordinaryPane.obj.getMatrixAt(ordinaryPane.i,matTest);
+expect(Math.abs(matTest.elements[13]-ordinaryPane.pos.y)<1e-5,'district pane reset');
+damageFacade(facade,.3,true);expect(!ordinaryPane.broken&&marks.length===1,'glancing scrape');
+restoreCity();
+const targetCar=addCar(-174,-227.5,-Math.PI/2,'#8899aa');
+Object.assign(pos,{x:-168.6,z:-227.5,a:-Math.PI/2});speed=15;syncCar();step(9);updateWreckage(.04);
+expect(lastStrike?.other===targetCar&&wear(targetCar)>0&&wear()>0&&targetCar.position.x< -174,'two-car contact');
+restoreCity();expect(targetCar.position.x===-174,'vehicle reset');
+cars.pop();scene.remove(targetCar);
+startWest(false);expect(!chase&&target===finishLine&&gpsDistance>1150&&gpsDistance<1220,'cruise route');
+startWest(true);expect(!hits(pos.x,pos.z,pos.a)&&patrols.every(p=>p.obj.visible),'pursuit setup');
+step(400);expect(chase&&!chase.started&&!chase.time,'pursuit waits for driver');
+keys.add('w');step(40);keys.clear();step(930);
+expect(modal==='pursuit'&&!saved.parker&&!chase,'capture');
+$('retry').click();skyUpdate(0);
+let closeCalls=0;
+for(let i=0;i<90*86&&chase;i++){
+ const end=nearFrom(pos.x-15,pos.z,westbound),tx=end.x,tz=end.z-(end.x< -1013?1.9:4.7);
+ const a=Math.atan2(tx-pos.x,tz-pos.z),delta=Math.atan2(Math.sin(a-pos.a),Math.cos(a-pos.a));
+ keys.clear();if(Math.abs(delta-turn*.125)>.012)keys.add(delta>turn*.125?'a':'d');
+ if(speed<27)keys.add('w');
+ step(1);
+ if(chase?.gap<12)closeCalls++;
+ if(i%120===0){hud();cameraUpdate(.13);skyUpdate(.13)}
+}
+expect(modal==='pursuit'&&saved.parker>30&&saved.parker<70&&pos.x< -1227&&closeCalls>60,'west pursuit finish');
+expect(patrols.every(p=>!p.obj.visible)&&crossingTraffic.every(o=>!o.visible),'pursuit cleanup');
+startCircuit();titleScreen();expect(crossingTraffic.every(o=>!o.visible),'opposing traffic leaked');
+console.log('PASS 41 stops, glass, collision, repair, capture & Parker run',saved.parker);

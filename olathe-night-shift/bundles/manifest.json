@@ -1,0 +1,24 @@
+{
+  "West-Santa-Fe.blend": {
+    "sha256": "368ec6d06c6038b8395172b907b54839f49b0005d228f6f01ada6dd806b37125",
+    "parts": [
+      "West-Santa-Fe.blend.part01",
+      "West-Santa-Fe.blend.part02"
+    ]
+  },
+  "Kansas-Avenue.blend": {
+    "sha256": "673cd8b9675e49841701af965354a5f9bb26348c7dfaa6f06a650fee67010433",
+    "parts": [
+      "Kansas-Avenue.blend.part01",
+      "Kansas-Avenue.blend.part02"
+    ]
+  },
+  "Olathe-Play.zip": {
+    "sha256": "2e8f2a613404822ddf1c3f97137d82fe7ebaf64972404f817b8e50c488707a77",
+    "parts": [
+      "Olathe-Play.zip.part01",
+      "Olathe-Play.zip.part02",
+      "Olathe-Play.zip.part03"
+    ]
+  }
+}

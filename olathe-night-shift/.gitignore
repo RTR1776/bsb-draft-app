@@ -1,3 +1,7 @@
 __pycache__/
 *.blend[0-9]
 build/
+/public/
+/dist/
+/art/Kansas-Avenue.blend
+/art/West-Santa-Fe.blend

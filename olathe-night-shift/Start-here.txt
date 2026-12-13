@@ -1,0 +1,40 @@
+OLATHE NIGHT SHIFT
+West Santa Fe | Two-player challenge
+
+Unzip this folder. Open Olathe-Night-Shift.html in a desktop browser with
+hardware acceleration enabled. Nothing needs to be installed for the game.
+Without WebGL, driving uses an overhead map and some tour stops use Blender
+renders. Tap Sound to enable the engine, radio and sirens.
+
+First run
+Choose Impact test. Hold W, Up or Go. After the first hit, drag the slider
+in the 3D view to inspect the car and building. Try a different angle with
+Retry. Repair all restores both.
+
+Trade places
+Use Build together to put your team name on the rear plate. Choose Police
+pursuit and head west to Parker. The timer starts when you move. If you
+stop with a patrol close behind for 3.5 seconds, the run ends.
+Hand over the controls and try to beat the best time. Times are local to
+this browser when storage is available. This is a pass-and-play challenge.
+
+Controls
+WASD or arrow keys drive. Space is the handbrake. I inspects damage.
+C changes camera. T changes weather. M opens the district map. R resets.
+Esc pauses. On touchscreens use the on-screen controls.
+
+A first Blender project
+1. Open West-Santa-Fe.blend in Blender 4.3 or newer. Save a separate copy.
+2. Press F12 to render the house at 522 West Santa Fe. Press F11 to return.
+3. In the Outliner select the camera called Westbound. Hold Ctrl and press
+   Numpad 0 with the cursor over the 3D view. The camera now faces the cars.
+4. One of you picks a new camera angle. The other sets the sun's color.
+   Press F12 and compare your new image with the first version.
+
+The Blender scene is an editable study. Changes there stay in the .blend.
+The game itself is editable in a text editor. Save a copy of the HTML, find
+'Ember red' in the finishes list and change its six-digit color value.
+Reload and choose the first color in the paint shop to try your design.
+
+The city is a game reconstruction. Map data © OpenStreetMap contributors,
+ODbL 1.0. See Map & credits for sources, map download and attribution.

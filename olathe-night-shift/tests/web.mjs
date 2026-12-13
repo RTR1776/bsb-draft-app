@@ -1,0 +1,27 @@
+// Run after node build-web.mjs from the game root.
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import vm from 'node:vm';
+const source=readFileSync('index.html','utf8'), web=readFileSync('public/index.html','utf8');
+assert(web.includes('href="./classic.html"') && web.includes('href="./app.webmanifest"'));
+assert(web.includes('id="impactTest"') && web.includes('id="pursuit"'));
+assert(web.length < source.length*.3);
+let images=0;
+for(const [,format,encoded] of source.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]+)/g)){
+  const bytes=Buffer.from(encoded,'base64');
+  const name='media/'+createHash('sha256').update(bytes).digest('hex').slice(0,16)+'.'+format;
+  assert(web.includes(name),name);assert.deepEqual(bytes,readFileSync('public/'+name));images++;
+}
+assert(images>=30);
+for(const file of ['West-Santa-Fe.blend','Olathe-Play.zip']){
+  assert(web.includes(file));
+  const expected=JSON.parse(readFileSync('bundles/manifest.json','utf8'))[file];
+  assert.equal(createHash('sha256').update(readFileSync('public/'+file)).digest('hex'),expected.sha256);
+}
+const events={};
+const sw=readFileSync('public/sw.js','utf8');
+const files=vm.runInNewContext(sw+'\n[...core,...classic]',{self:{addEventListener:(event,handler)=>events[event]=handler}});
+for(const file of files) assert(statSync('public/'+(file==='./'?'index.html':file)).isFile(),file);
+assert(events.install && events.fetch && events.activate);
+console.log('Verified',images,'original media references, both downloads and',files.length,'precache URLs');
