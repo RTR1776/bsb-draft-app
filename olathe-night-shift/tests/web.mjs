@@ -7,9 +7,9 @@ const source=readFileSync('index.html','utf8'), web=readFileSync('public/index.h
 assert(web.includes('href="./classic.html"') && web.includes('href="./app.webmanifest"'));
 assert(web.includes('id="impactTest"') && web.includes('id="pursuit"'));
 assert(web.length < source.length*.3);
-for(const hash of ['#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
+for(const hash of ['#library','#coffee','#plaza','#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
 for(const name of ['northStart','railCam','takeWheel','rideAgain','barberStart','saveCut','cancelCut','copyLook','challenge','afterHours','interact','turnBack','cometCanvas','cometGun','cometExit'])assert(web.includes('id="'+name+'"'),name);
-assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK)__/.test(web));
+assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK|LIBRARY_KIT)__/.test(web));
 let images=0;
 for(const [,format,encoded] of source.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]+)/g)){
   const bytes=Buffer.from(encoded,'base64');
@@ -28,3 +28,10 @@ const files=vm.runInNewContext(sw+'\n[...core,...classic]',{self:{addEventListen
 for(const file of files) assert(statSync('public/'+(file==='./'?'index.html':file)).isFile(),file);
 assert(events.install && events.fetch && events.activate);
 console.log('Verified',images,'original media references, both downloads and',files.length,'precache URLs');
+const comparison=readFileSync('public/library.html','utf8');
+for(const name of ['library-before','library-after','library-coffee-before','library-coffee-after']){
+  assert(statSync('public/'+name+'.jpg').size>10000);
+  assert(!web.includes(name+'.jpg')&&!sw.includes(name+'.jpg'),'comparison should stay off the play path');
+}
+assert(comparison.includes('./#library')&&comparison.includes('./#plaza'));
+assert(statSync('art/library.json').size<320*1024);

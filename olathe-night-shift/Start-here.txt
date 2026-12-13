@@ -6,6 +6,13 @@ hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
 
+Downtown Library preview
+Choose City tour and find Olathe Downtown Library, or add #library to the
+page address and reload. Use Viewpoint to look along the block. Choose
+Drive here, then Walk the plaza to start between the two fountains.
+Open Downtown-Library.blend in Blender to inspect the geometry. The game
+adds the glass reflections, trees, planting, lettering and moving water.
+
 First ride
 Choose 119th St and Mill Creek bridge. The 4x4 starts moving on its own.
 Tap Train cam to follow the locomotive, or Take wheel to drive. The arrow

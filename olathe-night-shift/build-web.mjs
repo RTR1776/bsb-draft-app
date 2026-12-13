@@ -59,3 +59,9 @@ writeFileSync('public/sw.js', header + sw);
 writeFileSync('public/index.html', page);
 assert(!page.includes('data:image/webp;base64,'));
 console.log('West Santa Fe', revision, 'HTML bytes', Buffer.byteLength(source), '→', Buffer.byteLength(page));
+
+// The review page is separate from the game and its offline precache.
+for (const name of ['library.html', 'library-before.jpg', 'library-after.jpg',
+                    'library-coffee-before.jpg', 'library-coffee-after.jpg']) {
+  copyFileSync('art/screens/' + name, 'public/' + name);
+}

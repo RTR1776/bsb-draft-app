@@ -4,6 +4,35 @@
 
 ![Trail 4×4 and southbound freight over Mill Creek](art/screens/119th.jpg)
 
+## Downtown Library preview
+
+Open `/#library` on the preview host at 6:49 PM in the game. Drag **Viewpoint** to look along the frontage, then choose **Drive here**. Accelerate to drive west on Santa Fe or use **Walk the plaza** to stand between the two pools. The car stays at the curb. The direct starts are `/#plaza` on foot and `/#coffee` at the café window. The library is an exterior stop. The reading rooms and café are visible through glass.
+
+For the interactive comparison open `/library.html`. These are 1440 × 810 WebGL frames captured in the game with the HUD hidden, clear weather and identical cameras. The baseline is the 119th Street release at `60d1c4d`. The main camera is at (232, 3.7, −229), aimed at (242, 6.35, −277), with a 58° vertical field of view. The game does not download the comparison images.
+
+| Shipped 119th Street release | Library preview |
+| --- | --- |
+| ![Santa Fe before](art/screens/library-before.jpg) | ![Santa Fe with the new library](art/screens/library-after.jpg) |
+| ![Café before](art/screens/library-coffee-before.jpg) | ![New entrance and café](art/screens/library-coffee-after.jpg) |
+
+| Drive here | Walk the plaza |
+| --- | --- |
+| ![Library curb](art/screens/library-curb.jpg) | ![Walking between the pools](art/screens/library-plaza.jpg) |
+
+### Edit the library together
+
+Open `art/Downtown-Library.blend` in Blender 4.3. The seven collections separate the exterior, reading rooms, tower, entrance, plaza, furniture and art. Edit a mesh or its viewport material colour and save. Keep the game pass property on the mesh object. From the game folder run
+
+    blender -b art/Downtown-Library.blend --python-exit-code 1 -P art/export_library.py
+    python3 art/pack.py
+    node build-web.mjs
+    node tests/web.mjs
+    python3 -m http.server 8080 --directory public
+
+Open [the local game](http://localhost:8080/#library). The exporter bakes corner occlusion and packs indexed triangles and quads with 1/512-metre precision. The nine Blender batches share the existing lighting and fog. The plaza adds paths, signs, reflections, planting and animated fountain spray in `art/library.js`. The block uses 24,886 mesh triangles at close range with separate points and lines for the fountains. Distant views omit the small details.
+
+Geometry-only exports reuse the collision boundaries and fountain anchors in `art/library.json`. To move a pool, fixture or other solid, update the anchors and geometry in `art/library_scene.py` together. Running that generator replaces the editable scene and its geometry kit, so keep any hand edits first. Run `python3 art/release.py` to refresh the offline archive after restoring the large Blender sources.
+
 ## Northgate and 119th
 
 Choose **119th St** on the home screen. The guided ride follows North Kansas Avenue to Northgate, curves through the two-lane roundabout and crosses the twin spans. It returns south on Iowa Street. The full drive covers 4.61 miles. Use Nelson Road, East 120th, Woodland or Harold to explore beyond the route.

@@ -122,8 +122,11 @@ function footfall(inside,run){
 function walkCamera(){
  const a=pos.a+viewTurn,s=Math.sin(a),c=Math.cos(a),tight=inShop()||salonDoor()||Math.abs(pos.x+31.5)<1.5&&Math.abs(pos.z-205.18)<1.15;
  const fp=camMode===1;
+ // Raise the gaze gradually while approaching the tower from the plaza.
+ const libraryPitch=clamp(1-Math.abs(pos.x-243)/31,0,1)*clamp(1-Math.abs(pos.z+249)/22,0,1)*Math.max(0,-c);
+ const pitch=viewTilt+.173*libraryPitch;
  let ahead=fp?4.5:2.48;
- desiredLook.set(pos.x+s*ahead,(fp?1.648:1.254)+viewTilt*ahead,pos.z+c*ahead);
+ desiredLook.set(pos.x+s*ahead,(fp?1.648:1.254)+pitch*ahead,pos.z+c*ahead);
  let distance=fp?-.145:tight?1.82:camMode===2?5.8:3.51;
  const offset=fp?0:tight?.288:.337;
  let allowed=distance;
@@ -134,8 +137,8 @@ function walkCamera(){
  const facing=allowed<.48;
  const overCar=Math.hypot(pos.x-car.position.x,pos.z-car.position.z)<3.98;
  const height=facing?1.727:tight?1.791:overCar?2.69:camMode===2?3.76:1.85;
- desired.set(pos.x-s*allowed+c*(facing?0:offset),height-viewTilt*Math.max(0,allowed),pos.z-c*allowed-s*(facing?0:offset));
- if(facing)desiredLook.y=1.684+viewTilt*ahead;
+ desired.set(pos.x-s*allowed+c*(facing?0:offset),height-pitch*Math.max(0,allowed),pos.z-c*allowed-s*(facing?0:offset));
+ if(facing)desiredLook.y=1.684+pitch*ahead;
  avatar.visible=!facing;
  if(allowed<distance-.12||facing)cameraSnap=true
 }
@@ -162,6 +165,12 @@ function footUI(){
  $('nextShop').hidden=!cross||!atCar||!walk||!!walkingTo.length;
  $('forwardKey').textContent=foot?'Walk':'Go';$('reverseKey').textContent=foot?'Back':'Brake';
  if(!foot&&!near)return;
+ if(foot&&!target&&!active&&pos.x>202&&pos.x<282&&pos.z>-280&&pos.z<-236){
+  $('dispatchlabel').textContent=flat?'2D MAP · WEBGL UNAVAILABLE':'260 E SANTA FE ST';
+  $('objective').textContent='Library plaza';
+  $('subobjective').textContent='Drag to look around.'+(car.position.z> -236&&car.position.z< -216&&Math.abs(car.position.x-242)<42?' Car on Santa Fe.':'');
+  return
+ }
 
  if(!target&&!active&&(bySalon()||inSalon())){
   $('dispatchlabel').textContent=flat?'2D MAP · WEBGL UNAVAILABLE':'219 S KANSAS AVE';

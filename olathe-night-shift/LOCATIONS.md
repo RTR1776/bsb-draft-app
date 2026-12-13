@@ -27,7 +27,7 @@ The 47 tour stops use public business listings, county pages and design referenc
 | [Pizza 51](https://pizza51.com/olathe) | 200 S Kansas Ave | Garage bays, patio and roadside sign |
 | [Olathe Group AA](https://www.711olathe.org/leadership) | 222 S Kansas Ave | White house, offset porch, front steps and freestanding sign |
 | [Johnson County Courthouse](https://www.jocogov.org/contact-us/all-locations/county-courthouse) | 150 W Santa Fe St | Courthouse and square |
-| [Olathe Downtown Library](https://www.olathelibrary.org/about-us/contact-us) | 260 E Santa Fe St | Entrance, plaza and lobby directory |
+| [Olathe Downtown Library](https://www.olathelibrary.org/about-us/contact-us) | 260 E Santa Fe St | [Multistudio’s exterior, aerial and interior photographs](https://www.multi.studio/work/olathe-downtown-library) informed the angled glass tower, brick wings, vertical lettering and paired fountain basins. The game uses original geometry and materials. Grade, paths, furnishings, art and interior details are approximations. |
 | [Hermetheus Coffee](https://www.hermetheus.com/) | 260 E Santa Fe St | Café listed at the library entrance. The [Olathe Chamber of Commerce](https://olathe.org/downtown-olathe-library-chamber-open-doors/) shares this building. |
 | [Andres Law Firm](https://andreslawfirm.com/contact-us/) | 130 N Cherry St, Suite 103 | Tenant listing at the Olathe Professional Building. [Building photo and aerial reference](https://images1.showcase.com/d2/wiJeOPl8LVln8wsqPEGoy-tEQxfyxpRHwhFKASkgDM4/document.pdf) |
 | [Riebli Law](https://rieblilaw.com/) | 100 E Park St, Suite 210 | Shared office entrance and directory |

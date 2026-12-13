@@ -282,3 +282,34 @@ expect(northRide.s>overpassStation,'both roundabouts to the bridge');
 startNorth('train');expect(northRide.view===2,'direct train entry');
 titleScreen();expect(!northRide&&!trailAssets.rig.visible&&$('railbar').hidden,'exit north');
 console.log('PASS 119th bridge, train, guided route, takeover and walking');
+
+// Downtown Library. The curb, path and exterior must work outside the tour.
+const districtLibrary=scene.getObjectByName('Downtown Library • Santa Fe');
+const sprayMesh=scene.getObjectByName('Santa Fe / fountain spray');
+expect(districtLibrary&&sprayMesh&&sprayMesh.geometry.attributes.position.count<2000,'fountain budget');
+const libTris=districtLibrary.children.filter(o=>o.isMesh).reduce((n,o)=>n+(o.geometry.index||o.geometry.attributes.position).count/3,0);
+expect(libTris>11000&&libTris<33000,'library geometry budget '+libTris);
+expect(world.blocked(224.26,-253.35)&&world.blocked(245.18,-253.28)&&world.blocked(246,-282),'pool and building collision');
+expect(!world.blocked(238.1,-254)&&!world.blocked(249.5,-263.15),'path and lobby visibility');
+for(const i of [4,5]){
+ titleScreen();visit(i);cameraUpdate(0);skyUpdate(0);
+ expect(districtLibrary.visible&&sprayMesh.visible,'missing library near street camera');
+ if(i===4&&camera.aspect>.94)expect(camera.position.distanceTo(new THREE.Vector3(232,3.7,-229))<.01,'Santa Fe camera');
+ $('drive').click();hud();cameraUpdate(0);
+ expect(atLibrary()&&!$('gardenWalk').hidden&&Math.sin(pos.a)<-.98&&!hits(pos.x,pos.z,pos.a),'library curb '+i);
+ expect(camera.position.distanceTo(new THREE.Vector3(pos.x,2,pos.z))<16,'library car camera');
+ if(i===4){
+  const firstX=pos.x;
+  keys.add('w');step(135);keys.clear();
+  expect(!curbView&&pos.x<firstX-2&&speed>0,'drive away from the library');
+ }else{
+  $('gardenWalk').click();step(3);hud();
+  expect(foot&&avatar.visible&&!hits(pos.x,pos.z,pos.a),'on foot in plaza');
+  keys.add('w');step(90*9);keys.clear();
+  expect(pos.z< -260&&pos.x>235&&pos.x<238,'walk through both fountains '+JSON.stringify(pos));
+ }
+}
+titleScreen();startNorth('119th');cameraUpdate(0);skyUpdate(0);
+expect(!districtLibrary.visible,'distant library must be culled');
+titleScreen();
+console.log('PASS Downtown Library curb, walking, pool collision, distance culling and',libTris,'triangles');
