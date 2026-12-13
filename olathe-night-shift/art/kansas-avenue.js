@@ -140,11 +140,15 @@
    const units=[[8.7,10.12,'213','FAITH JOURNEY',0x314949,'#284349'],[.861,5.445,'215','',0x835939,'#624129'],[-5.124,6.341,'217','LAS COMADRES',0xa13729,'#952c23'],[-11.055,5.22,'219',"MIKE’S BARBER SHOP",0x203948,'#192f40']];
    for(const [u,w,no,name,col,bg] of units){
     const dw=w>8?2.096:1.164,a=(w-.882-dw)/2;
-    wall(f,u,2.226,.068,w,4.37,no==='219'?pale:clay);
-    bay(f,u,dw,true,.19,2.65,.168);
+    if(no!=='219'){
+     wall(f,u,2.226,.068,w,4.37,clay);
+     bay(f,u,dw,true,.19,2.65,.168);
+     for(const s of [-1,1]){
+      const m=u+s*(dw+a)/2;
+      bay(f,m,a-.083,false,.475,2.364,.167);
+     }
+    }
     for(const s of [-1,1]){
-     const m=u+s*(dw+a)/2;
-     bay(f,m,a-.083,false,.475,2.364,.167);
      b(u+s*(w/2-.215),2.233,.188,.345,4.28,.327,col);
      b(u+s*(w/2-.215),.385,.197,.41,.649,.4,limestone)
     }
@@ -165,13 +169,7 @@
       barrier(-30.603,179.45-k,.928,1.72)
      }
     }
-    if(no==='219'){
-     const p=f.pt;
-     for(let i=0;i<15;i++)instance(tube,...p(u+1.047,1.61+i*.067,.584),.201,.07,.201,[ivory,red,ivory,blue][i%4]);
-     for(const y of [1.51,2.631])instance(bun,...p(u+1.047,y,.584),.262,.23,.262,ivory);
-     b(u+1.047,2.088,.398,.129,1.188,.382,ink);
-     f.label('BARBER',u-1.353,1.61,.312,1.268,.407,'#e9dec1','#a2392d')
-    }
+
    }
   }
   // INSERT WEST
@@ -589,5 +587,6 @@
    for(const x of [2,10,18,26,34,42,50,58,66,74])seat(x,-199.52);
   }
   squareGarden();
+  // INSERT BARBER
   return finishes
  }

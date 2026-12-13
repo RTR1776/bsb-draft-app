@@ -2,14 +2,28 @@
 // interior only replaces the outer footprint for people inside this doorway.
 const entry=scene.getObjectByName('Laundry entry'),room=scene.getObjectByName('Spin room');
 const insideWash=(x,z)=>x< -31.36&&x> -50.4&&z>203.56&&z<212.31;
-const inShop=()=>foot&&insideWash(pos.x,pos.z);
+const salonZ=190.505;
+const insideSalon=(x,z)=>x< -31.12&&x> -41.9&&z>187.99&&z<193.01;
+const inSalon=()=>foot&&insideSalon(pos.x,pos.z);
+const bySalon=()=>Math.hypot(pos.x+28.26,pos.z-salonZ)<7.5;
+const salonDoor=()=>foot&&!inSalon()&&pos.x<=-25.67&&pos.x>=-31.12&&Math.abs(pos.z-salonZ)<2.28&&Math.sin(pos.a)<.45;
+const inShop=()=>foot&&(insideWash(pos.x,pos.z)||inSalon());
 const atShop=()=>Math.hypot(pos.x+29,pos.z-205.22)<8.4;
 const nearDoor=()=>foot&&atShop()&&!inShop()&&pos.x< -25.86&&pos.x> -31.38&&Math.abs(pos.z-205.2)<2.44&&Math.sin(pos.a)<.45;
-const atCabinet=()=>inShop()&&Math.hypot(pos.x+48.86,pos.z-206.24)<3.2;
+const atCabinet=()=>foot&&insideWash(pos.x,pos.z)&&Math.hypot(pos.x+48.86,pos.z-206.24)<3.2;
 const guide=[[-26.86,205.23],[-32.21,205.23],[-36.59,205.46],[-42.37,205.46],[-46.79,206.19]];
 let curbView=false,steppingOut=0,stepSide=1;
-let walkingTo=[],strideTime=0,stridePower=0,doorOpen=0,viewTurn=0,viewTilt=0,lookDrag=null;
+let stepDistance=0,walkingTo=[],strideTime=0,stridePower=0,doorOpen=0,viewTurn=0,viewTilt=0,lookDrag=null;
 function walkSolid(x,z){
+ if(x>=-42.03&&x<=-30.81&&z>=187.86&&z<=193.18){
+  if(x>-31.59)return Math.abs(z-salonZ)>.585;
+  if(x< -41.65||z<188.746||z>192.007)return true;
+  if(x< -40.9&&(z<189.37||z>191.6))return true;
+  for(const X of [-33.82,-36.67,-39.52])if(Math.abs(x-X)<.413&&z<189.998)return true;
+  if(Math.hypot(x+37.58,z-189.9)<.258)return true;
+  return false
+ }
+ if(Math.hypot(x+30.726,z-189.444)<.169)return true;
  if(x>=-50.78&&x<=-30.86&&z>=203.23&&z<=212.68){
   if(x> -31.87)return z<204.59||z>205.813;
   if(x< -50.245||z<203.803||z>212.097)return true;
@@ -49,13 +63,13 @@ function walkStep(dt,steer,input){
  if(steer||input)walkingTo=[];
  let walk=input;
  if(walkingTo.length){
-  const [x,z]=walkingTo[0],dx=x-pos.x,dz=z-pos.z,aim=Math.atan2(dx,dz);
+  const [x,z,walkingAim]=walkingTo[0],dx=x-pos.x,dz=z-pos.z,aim=Math.atan2(dx,dz);
   const diff=Math.atan2(Math.sin(aim-pos.a),Math.cos(aim-pos.a));
   pos.a+=clamp(diff,-5.1*dt,5.1*dt);
   walk=Math.abs(diff)<.07?1:0;
   if(Math.hypot(dx,dz)<.065){
    walkingTo.shift();walk=0;
-   if(!walkingTo.length){pos.a=prior?-Math.PI/2:Math.PI/2;tickHUD=99}
+   if(!walkingTo.length){pos.a=inSalon()?Math.PI:prior||walkingAim? -Math.PI/2:Math.PI/2;tickHUD=99}
   }
  }else pos.a+=steer*dt*(prior?2.25:2.6);
  if(!lookDrag){viewTurn*=Math.exp(-dt*6);viewTilt*=Math.exp(-dt*6)}
@@ -68,8 +82,13 @@ function walkStep(dt,steer,input){
   speed=0;
   if(walkingTo.length&&dt){walkingTo=[];toast('Steer around the obstacle.')}
  }
- const inside=inShop();if(inside)lastStreet='Xtreme Suds & Spin';
+ const inside=inShop();if(inside)lastStreet=inSalon()?'Mike’s Barber Shop':'Xtreme Suds & Spin';
  if(prior!==inside){tickHUD=99;ping(inside?[784,988]:[659,494])}
+ if(moved>0){
+  stepDistance+=moved;
+  const stepLength=run?.989:.714;
+  if(stepDistance>=stepLength){stepDistance-=stepLength;footfall(inside,run)}
+ }else if(!walk)stepDistance=.205;
  strideTime+=(moved>.00001?moved*(run?3.17:4.39)*Math.sign(speed):dt*1.81);
  stridePower=lerp(stridePower,speed?run?.748:.431:0,1-Math.exp(-dt*16));
  avatar.position.set(pos.x,inside?.157:.096,pos.z);avatar.rotation.y=pos.a;
@@ -84,8 +103,24 @@ function walkStep(dt,steer,input){
   for(const leg of rig.limbs){leg.hip.rotation.x-=v*.57;leg.knee.rotation.x+=v*1.17}
  }
 }
+// Short filtered sole impact with one quieter reflection on indoor tile.
+function footfall(inside,run){
+ if(!sound||!audioCtx||!noiseBuffer||modal||audioCtx.state!=='running')return;
+ const t=audioCtx.currentTime,volume=run?.091:.059;
+ const tap=(when,hz,v)=>{
+  const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();
+  src.buffer=noiseBuffer;filter.type='lowpass';filter.frequency.value=hz;
+  g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(v,when+.004);
+  g.gain.exponentialRampToValueAtTime(.0001,when+.119);
+  src.connect(filter).connect(g).connect(audioCtx.destination);
+  src.start(when,(t*1.12)%1.55,.125)
+ };
+ const tone=(inside?900:572)+94*Math.sin(t*4);
+ tap(t,tone,volume);tap(t+.043,tone*.479,volume*.759);
+ if(inside)tap(t+.104,tone*.84,volume*.169)
+}
 function walkCamera(){
- const a=pos.a+viewTurn,s=Math.sin(a),c=Math.cos(a),tight=inShop()||Math.abs(pos.x+31.5)<1.5&&Math.abs(pos.z-205.18)<1.15;
+ const a=pos.a+viewTurn,s=Math.sin(a),c=Math.cos(a),tight=inShop()||salonDoor()||Math.abs(pos.x+31.5)<1.5&&Math.abs(pos.z-205.18)<1.15;
  const fp=camMode===1;
  let ahead=fp?4.5:2.48;
  desiredLook.set(pos.x+s*ahead,(fp?1.648:1.254)+viewTilt*ahead,pos.z+c*ahead);
@@ -105,6 +140,7 @@ function walkCamera(){
  if(allowed<distance-.12||facing)cameraSnap=true
 }
 function walkLight(dt){
+ salonLight(dt);
  const proximity=Math.hypot(pos.x+31.38,pos.z-205.18);
  const open=foot&&proximity<2.16;
  doorOpen=lerp(doorOpen,open?1:0,1-Math.exp(-dt*8));
@@ -116,15 +152,23 @@ function walkLight(dt){
 }
 function footUI(){
  const atCar=foot&&!inShop()&&cars.some(o=>o.visible&&!o.userData.npc&&Math.hypot(pos.x-o.position.x,pos.z-o.position.z)<4.4);
- const walk=nearDoor();
- const near=!foot&&!active&&!chase&&atShop()&&Math.abs(speed)<2.1;
- const action=walkingTo.length?'Stop walking':atCabinet()?'Play Neon Comet':walk?'Walk inside':inShop()?'Walk out':foot?(atCar?'Get in':''):Math.abs(speed)<2.1&&!active?.circuit&&!demo&&!chase?'Get out':'';
+ const walk=nearDoor()||salonDoor();
+ const near=!foot&&!active&&!chase&&(atShop()||bySalon())&&Math.abs(speed)<2.1;
+ const action=walkingTo.length?'Stop walking':atSeat()?'Take a seat':atCabinet()?'Play Neon Comet':walk?'Walk inside':inShop()?'Walk out':foot?(atCar?'Get in':''):Math.abs(speed)<2.1&&!active?.circuit&&!demo&&!chase?'Get out':'';
  $('interact').hidden=!action;$('interact').textContent=(touch?'':'E  ·  ')+action;
- $('turnBack').hidden=!atCabinet()&&(!foot||!atCar||!walk);
- $('turnBack').textContent=atCabinet()?'Walk out':'Get in car';
+ const cross=canWalkBlock();
+ $('turnBack').hidden=!!walkingTo.length||!(atSeat()||atCabinet()||cross||atCar&&walk);
+ $('turnBack').textContent=atSeat()||atCabinet()?'Walk out':cross?(bySalon()?'To arcade':'To barber'):'Get in car';
+ $('nextShop').hidden=!cross||!atCar||!walk||!!walkingTo.length;
  $('forwardKey').textContent=foot?'Walk':'Go';$('reverseKey').textContent=foot?'Back':'Brake';
  if(!foot&&!near)return;
 
+ if(!target&&!active&&(bySalon()||inSalon())){
+  $('dispatchlabel').textContent=flat?'2D MAP · WEBGL UNAVAILABLE':'219 S KANSAS AVE';
+  $('objective').textContent=atSeat()?'The middle chair':'Mike’s Barber Shop';
+  $('subobjective').textContent=walkingTo.length?'Steer to take over.':atSeat()?'Sit down to try a new look.':inSalon()?'Find the middle chair.':foot?'Walk in for a haircut or visit the arcade.':'Get out for a haircut and a new look.';
+  return
+ }
  if(!target&&!active){
   $('dispatchlabel').textContent=flat?'2D MAP · WEBGL UNAVAILABLE':inShop()?'223 S KANSAS AVE':atShop()?'AFTER HOURS':'EXPLORING';
   $('objective').textContent=atCabinet()?'Neon Comet':near||walk?'Xtreme Suds & Spin':inShop()?'Find the arcade cabinet':'On foot';
@@ -134,12 +178,15 @@ function footUI(){
 function interact(){
  if(!playing||modal)return;
  if(walkingTo.length){walkingTo=[];return}
+ if(atSeat()){openCut();return}
+ if(inSalon()||salonDoor()){walkSalon();return}
  if(atCabinet()){openComet();return}
  if(inShop()||nearDoor())walkToRoom();
  else toggleFoot();
  tickHUD=99
 }
-$('interact').onclick=interact;$('turnBack').onclick=()=>atCabinet()?walkToRoom():toggleFoot();
+$('interact').onclick=interact;$('turnBack').onclick=()=>atSeat()?walkSalon():atCabinet()?walkToRoom():canWalkBlock()?walkBlock():toggleFoot();
+$('nextShop').onclick=toggleFoot;
 $('afterHours').onclick=()=>startWalk();
 const dragSurface=$('view');
 dragSurface.addEventListener('pointerdown',e=>{

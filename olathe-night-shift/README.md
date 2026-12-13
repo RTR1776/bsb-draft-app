@@ -1,6 +1,22 @@
 # Olathe Night Shift
 
-Explore downtown Olathe, Kansas by car or on foot in the After Hours edition.
+[Start outside Mike’s](https://olathe-night-shift.vercel.app/#barber) · [Try on a look](https://olathe-night-shift.vercel.app/#chair-1211) · [Play the arcade](https://olathe-night-shift.vercel.app/#arcade)
+
+![Walking into Mike’s Barber Shop](art/screens/mikes.jpg)
+
+## A walk on Kansas Avenue
+
+Choose **Barber shop**. Press E or tap the highlighted action to leave the car, walk inside and sit in the middle chair. Drag to turn, use C to zoom and press 1–4 or tap a row to cycle hair, facial hair, eyewear and jacket. The four cuts, three facial hair styles, three eyewear options and five jackets give you 180 combinations.
+
+**Keep look** or E saves the current outfit in this browser. **Cancel** or Escape restores the previous outfit. **Copy look link** lets a friend try your current combination. They choose whether to keep it. Full character previews and reflections need WebGL. The overhead fallback supports the walk and the outfit controls.
+
+Choose **Walk out** and **To arcade** to head down the same sidewalk to the laundromat. Choose **Walk inside**, then **Play Neon Comet**. Win points in a 30-second round to unlock **Copy challenge link**. The recipient can play against that score and send one back. These friendly challenges encode a target in the link and have no server or shared leaderboard. Exit the laundry and use **To barber** to return to your car.
+
+| In the barber chair | Live mirrors |
+| --- | --- |
+| ![Outfit preview](art/screens/chair.jpg) | ![Interior](art/screens/mirrors.jpg) |
+
+## After Hours
 
 [Start at the laundromat](https://olathe-night-shift.vercel.app/#walk) · [Full sunset drive](https://olathe-night-shift.vercel.app/#sunset) · [Beyond Parker](https://olathe-night-shift.vercel.app/#hedge) · [Neon Comet](https://olathe-night-shift.vercel.app/#arcade)
 
@@ -8,7 +24,7 @@ Explore downtown Olathe, Kansas by car or on foot in the After Hours edition.
 
 **First visit.** Press E or tap **Get out**, then **Walk inside**. Follow the aisle to the cabinet. Steer to take over the guided walk, drag to look around or press C for first person. At the cabinet, choose **Play Neon Comet**. Click or tap the stars for 30 seconds. Q switches between the Pulse and Prism light guns. The wider Prism burst can clear several stars. Pulse scores double. The cabinet keeps the best result in this browser. Select **Exit**, **Walk out**, then **Get in** to drive away.
 
-The fictional arcade only works in the cabinet. Xtreme Suds & Spin is the first full walk-in interior. The gameplay cameras follow the same 3D character outside and inside. The overhead fallback runs if WebGL is unavailable.
+The fictional arcade only works in the cabinet. Xtreme Suds & Spin and Mike’s Barber Shop are the two walk-in interiors. The gameplay cameras follow the same 3D character outside and inside. The overhead fallback runs if WebGL is unavailable.
 
 | Inside the laundry | Sunset on Santa Fe |
 | --- | --- |
@@ -130,6 +146,10 @@ The source for the new geometry is `art/park-cherry.js`. Edit it and run the com
     blender -b art/Trees.blend -P art/create_corner.py
 
 Use Node 20 or newer with @napi-rs/canvas installed. The game itself runs offline without these development dependencies.
+
+### Kansas Avenue source
+
+The shop architecture is in `art/barber.js`. Walking, chair controls, grooming and arcade challenges live in `art/walk.js`, `art/salon.js`, `art/grooming.js` and `art/comet.js`. Run `python3 art/bundles.py` once after cloning. Use `python3 art/pack.py` during development, then `python3 art/release.py` and `node build-web.mjs` together before releasing.
 
 ### Regression checks
 

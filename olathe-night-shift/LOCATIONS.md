@@ -6,7 +6,7 @@ The 47 tour stops use public business listings, county pages and design referenc
 | --- | --- | --- |
 | [AppleCore](https://1applecore.com/) | 226 S Kansas Ave | Painted brick, dark hoods and raised entrance |
 | [Xtreme Suds & Spin Laundry](https://xtremesudsandspin.com/) | 223 S Kansas Ave | Glass entrance, washers, stacked dryers and folding tables |
-| [Mike’s Barber Shop](https://www.yellowpages.com/olathe-ks/mip/mikes-barber-shop-11679598) | 219 S Kansas Ave | Barber pole and transom |
+| [Mike’s Barber Shop](https://www.yellowpages.com/olathe-ks/mip/mikes-barber-shop-11679598) | 219 S Kansas Ave | Spinning pole, transom, three chairs and working mirrors |
 | [Las Comadres](https://www.moneygram.com/locations/us/en/ks/olathe) | 217 S Kansas Ave | Striped canopy and produce display |
 | [Faith Journey Church](https://www.olathefjc.org/) | 213 S Kansas Ave | Double door and church window |
 | [218 S Kansas Avenue](https://www.loopnet.com/Listing/218-S-Kansas-Ave-Olathe-KS/34445816/) | 218 S Kansas Ave | Brick storefront and open canopy |
@@ -91,3 +91,7 @@ The new map layer in [hedge.json](art/hedge.json) extends the divided Santa Fe c
 ## After Hours
 
 Neon Comet is an original fictional arcade game. Its placement, the laundry interior and all the people are invented. The embedded [portrait mesh](art/portrait.json) contains face and hand regions adapted from MakeHuman's [CC0 base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) and [CC0 adult target](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/targets/macrodetails/caucasian-male-young.target). [Asset licensing](https://www.makehumancommunity.org/about/license.html). The joint hierarchy, geometry for clothing and accessories, skinning, movement and game logic are original to this project.
+
+## Mike’s Barber Shop
+
+The street placement follows the [219 S Kansas Ave listing](https://www.yellowpages.com/olathe-ks/mip/mikes-barber-shop-11679598) and the existing commercial row. The shop interior, barber character, lighting, decorations and customization service are original game designs. They do not portray a specific employee or reproduce the actual floor plan. The adjacent walkable laundry and the arcade challenge are part of the same fictional game world.

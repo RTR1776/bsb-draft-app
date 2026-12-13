@@ -2,10 +2,19 @@
 // the animated stars in the cabinet, and never receives the city's geometry.
 const playfield=$('cometCanvas'),arcade=playfield.getContext('2d');
 let round=null;
+// Friendly asynchronous score challenges. No name or account travels in the URL.
+function challengeScore(hash){
+ const m=/^#comet-([1-9][0-9]{1,5})$/.exec(hash);
+ return m&&+m[1]%50===0?+m[1]:0
+}
+$('challenge').onclick=()=>{
+ if(round?.over&&round.score)copyGameLink($('challenge'),'#comet-'+round.score)
+};
 function openComet(){
  keys.clear();modal='comet';$('comet').hidden=false;
  $('hud').hidden=$('touch').hidden=true;
- round={time:30,combo:0,score:0,hits:0,gun:0,shots:[],particles:[],x:.5,y:.5,playing:false,over:false,cool:0,stars:[],tick:0};
+ $('challenge').hidden=true;$('challenge').textContent='Copy challenge link';
+ round={time:30,target:round?.target||0,combo:0,score:0,hits:0,gun:0,shots:[],particles:[],x:.5,y:.5,playing:false,over:false,cool:0,stars:[],tick:0};
  for(let i=0;i<7;i++)spawnOrb(i,true);
  $('cometExit').focus();cometPanel()
 }
@@ -24,9 +33,9 @@ function spawnOrb(i,initial=false){
 }
 function cometPanel(){
  const r=round;
- $('cometStats').textContent=String(Math.ceil(r.time)).padStart(2,'0')+'s   ·   '+r.score.toLocaleString()+' pts   ·   Best '+(saved.comet||0).toLocaleString();
+ $('cometStats').textContent=String(Math.ceil(r.time)).padStart(2,'0')+'s   ·   '+r.score.toLocaleString()+' pts   ·   '+(r.target?'Goal '+r.target.toLocaleString():'Best '+(saved.comet||0).toLocaleString());
  $('cometGun').textContent=r.gun?'Prism  ✧':'Pulse  ◉';
- $('cometHint').textContent=r.over?'Round over  •  '+r.hits+' hits  •  Play again':!r.playing?'Tap a star to start  •  30 seconds':r.combo>=2?r.combo+' hit streak':r.gun?'Prism  ·  wide burst':'Pulse  ·  double points';
+ $('cometHint').textContent=r.over?(r.target?r.score>r.target?'You beat it!':r.score===r.target?'A tie!':'Try to beat '+r.target.toLocaleString():r.hits+' hits')+'  •  Play again':!r.playing?(r.target?'Beat '+r.target.toLocaleString()+' points  •  Tap a star':'Tap a star to start  •  30 seconds'):r.combo>=2?r.combo+' hit streak':r.gun?'Prism  ·  wide burst':'Pulse  ·  double points';
 }
 function swapComet(){if(!round)return;round.gun=1-round.gun;cometPanel()}
 function castLight(){
@@ -64,7 +73,7 @@ function cometFrame(dt){
   r.y=clamp(r.y+dt*.77*(+isDown('s','arrowdown')-isDown('w','arrowup')),0,1);
   const sec=Math.ceil(r.time);if(r.playing)r.time=Math.max(0,r.time-dt);
   if(r.time===0){
-   r.over=true;saved.comet=Math.max(saved.comet||0,r.score);save();ping([392,494,588,784])
+   r.over=true;$('challenge').hidden=!r.score;saved.comet=Math.max(saved.comet||0,r.score);save();ping([392,494,588,784])
   }
   if(sec!==Math.ceil(r.time))cometPanel()
  }
@@ -125,6 +134,7 @@ playfield.onpointermove=aimAt;playfield.onpointerdown=e=>{aimAt(e);castLight()};
 $('cometExit').onclick=leaveComet;$('cometGun').onclick=swapComet;
 $('cometHint').onclick=()=>{if(round?.over)openComet();else castLight()};
 function cometKey(e,k,down){
+ if(k==='tab'||(k==='enter'||k===' ')&&e.target===$('challenge'))return;
  e.preventDefault();if(!down){keys.delete(k);return}keys.add(k);
  if(e.repeat)return;
  if(k==='escape'||k==='e')leaveComet();
