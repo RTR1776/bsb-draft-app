@@ -30,21 +30,77 @@
    // Glazed entry, transom, metal drip cap and corner bricks.
    const rails=[-3.887,-2.014,-.086,1.845,2.044,3.487,3.901];
    for(const u of rails)b(u,1.644,.031,.084,3.06,.149,trim);
-   for(const y of [.182,2.61,3.102])b(0,y,.064,7.886,.096,.157,trim);
+   b(-.926,.182,.064,5.98,.096,.157,trim);
+   for(const y of [2.61,3.102])b(0,y,.064,7.886,.096,.157,trim);
    for(let i=1;i<rails.length;i++){
     const u=(rails[i]+rails[i-1])/2,W=rails[i]-rails[i-1];
-    windowGlass(f,u,1.388,.063,W-.065,2.334);
+    if(i!==5)windowGlass(f,u,1.388,.063,W-.065,2.334);
     windowGlass(f,u,2.849,.075,W-.066,.414);
-    b(u,.316,.047,W-.062,.179,.115,i===5?alu:trim);
+    if(i!==5)b(u,.316,.047,W-.062,.179,.115,trim);
     if(i<4){
      b(u,.382,.129,W,.071,.217,limestone);
      b(u,.992,.09,W-.038,.059,.018,turquoise);b(u,.928,.089,W-.038,.018,.018,cream)
     }
    }
-   b(2.24,1.423,.219,.043,.58,.059,alu);
-   for(const y of [1.162,1.685])b(2.24,y,.154,.045,.044,.154,alu);
+   // A sliding entrance and a clear sill. Keep it separate from static glazing.
    f.label('223',2.767,2.855,.144,.825,.321,'#193345','#fffbeb');
-   f.label('OPEN DAILY',2.845,1.667,.123,.791,.282,'#1b435a','#fff8dd');
+   f.label('OPEN DAILY',.831,1.667,.123,.871,.291,'#1b435a','#fff8dd');
+   const door=new T.Group();door.name='Laundry entry';scene.add(door);
+   door.position.set(-31.383,.146,205.1845);
+   const doorPart=(z,y,d,h,m)=>{
+    const part=new T.Mesh(new T.BoxGeometry(.05,h,d),m);part.position.set(0,y,z);door.add(part)
+   };
+   const doorFrame=new T.MeshPhongMaterial({color:0x214458,specular:0x536173});
+   for(const v of [-.661,.661])doorPart(v,1.2,.068,2.4,doorFrame);
+   for(const y of [.11,1.014,2.37])doorPart(0,y,1.31,y<.2?.22:.062,doorFrame);
+   doorPart(0,1.27,1.25,2.13,clearPane);doorPart(.506,1.26,.055,.549,chrome);
+   const backdrop=new T.Group();backdrop.name='Spin room';scene.add(backdrop);
+   // Machines at the far wall and the folding tables frame a clear route down the aisle.
+   const booth=front(-49.49,206.24,east),B=booth.block;
+   B(0,1.159,-.219,2.072,2.063,.977,0x0c2033);
+   B(0,1.482,.279,1.893,1.313,.244,0x16232f);
+   B(0,2.234,.032,2.083,.419,1.209,ink);
+   B(0,.965,.508,2.053,.167,.76,0x15202b);
+   B(0,.842,.885,2.03,.078,.05,0x32c7cb,true);
+   for(const side of [-1,1]){
+    B(side*.994,1.268,.079,.092,2.206,1.176,0x351f52);
+    B(side*.938,1.541,.648,.041,1.819,.039,side>0?0x54efeb:0xfb4896,true);
+    B(side*.64,1.128,.758,.063,.178,.054,steel);
+    instance(bun,...booth.pt(side*.64,1.23,.758),.121,.121,.121,0xef3c3c);
+    for(let k=0;k<3;k++)instance(tube,...booth.pt(side*(.189+.112*k),1.059,.731),.082,.048,.082,[0xead54f,0xf33277,0x32e6ff][k],0,0,0,districtLight)
+   }
+   booth.label('NEON COMET',0,2.236,.655,1.887,.315,'#1c1435','#ffcf78');
+   const display=surface(768,432,(g,w,h)=>{
+    const grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#120d31');grad.addColorStop(1,'#591c61');g.fillStyle=grad;g.fillRect(0,0,w,h);
+    g.fillStyle='#b4feff';for(let k=0;k<234;k++)g.fillRect(k*k%w,(k*179)%h,2,3);
+    for(let j=0;j<14;j++){const r=Math.sqrt(19600-(j*19-124)**2);g.fillStyle=j<7?'#ffe478':'#ff757d';g.fillRect(384-r,40+j*18,r*2,14)}
+    g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ff36b3';g.shadowBlur=21;g.font='italic 900 87px DejaVu Sans';g.fillStyle='#fff8fe';g.fillText('NEON COMET',384,228,722);
+    g.font='bold 39px DejaVu Sans';g.shadowColor='#50fffb';g.fillStyle='#93fffb';g.fillText('PRESS START',384,358)
+   },true);
+   skin(booth,0,1.58,.434,1.801,1.002,display);
+   const rear=front(-50.271,210.25,east);
+   rear.label('WASH   /   DRY   /   FOLD',0,2.551,.094,3.096,.484,'#155470','#fffcdb');
+   for(const u of [-1.04,.08,1.24]){
+    rear.block(u,.995,.412,.984,1.678,.645,0x32657a);
+    rear.block(u,.995,.74,.83,1.488,.055,0x243847);
+    for(let k=0;k<4;k++){
+     rear.block(u,.421+k*.336,.796,.792,.031,.089,0x98b1ac);
+     for(let j=0;j<5;j++)rear.block(u+(j-2)*.15,.565+k*.336,.797,.115,.242,.091,[0xdb6046,0x5f9ad4,0xffeea7,0xfab048][(j+k)%4])
+    }
+   }
+   for(let i=0;i<5;i++){
+    const X=-35.523-i*2.823;
+    front(X,204.99,0).label('0'+(i+1)+'    •    WASH',0,2.827,.009,1.722,.295,'#18738c','#fff0cd');
+    front(X,210.91,Math.PI).label('0'+(i+1)+'    •    DRY',0,2.827,.009,1.722,.295,'#18738c','#fff0cd')
+   }
+   for(let i=0;i<8;i++){
+    b(0,3.218,-1.41-i*2.32,8.39,.038,.051,0xa7a8a5);
+    b(-3.191+i*.911,3.218,-9.399,.031,.039,18.73,0xa7a8a5);
+   }
+   for(const [x,z,c] of [[-33.96,207.62,0xffebcf],[-39.46,208.11,0xd7f3ff],[-45.05,207.8,0xffe6c1],[-48.21,206.21,0xb36aff]]){
+    const pt=new T.PointLight(c,0,6.1,1.7);pt.position.set(x,2.886,z);backdrop.add(pt)
+   }
+   backdrop.visible=false;
    const fascia=surface(1536,192,(g,W,H)=>{
     const G=g.createLinearGradient(0,0,0,H);G.addColorStop(0,'#c6d6d9');G.addColorStop(.35,'#fffcf1');G.addColorStop(1,'#d2dfdc');
     g.fillStyle=G;g.fillRect(0,0,W,H);g.textBaseline='middle';g.textAlign='center';

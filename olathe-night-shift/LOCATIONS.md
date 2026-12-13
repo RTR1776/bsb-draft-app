@@ -1,6 +1,6 @@
 # Downtown Olathe location notes
 
-The 41 tour stops use public business listings, county pages and design references. Use **Map & Credits** to go directly to a stop or open its source. **Free drive → District map** starts navigation. Building outlines come from the embedded OpenStreetMap extract. Game coordinates are approximate local metres, with east on +X and south on +Z. The façades, window arrangements, door positions, signs, planters and other furnishings are original artwork. The models do not represent a street survey.
+The 47 tour stops use public business listings, county pages and design references. Use **Map & Credits** to go directly to a stop or open its source. **Free drive → District map** starts navigation. Building outlines come from the embedded OpenStreetMap extract. Game coordinates are approximate local metres, with east on +X and south on +Z. The façades, window arrangements, door positions, signs, planters and other furnishings are original artwork. The models do not represent a street survey.
 
 | Place | Address in Olathe, KS | What the game shows |
 | --- | --- | --- |
@@ -74,3 +74,20 @@ The game uses [OpenStreetMap street lines](https://www.openstreetmap.org/#map=17
 | [West Santa Fe Plaza](https://www.casualfoodietruck.com/team-1) | Commercial frontage and parking at 1062 W Santa Fe |
 
 The other houses use aerial roof and lot cues with inferred elevations and finishes. The laundry's brand and address come from its business site. The facade, lighting and interior layout are artistic interpretations. All impacts and pursuits are fictional gameplay.
+
+## Beyond Parker
+
+The new map layer in [hedge.json](art/hedge.json) extends the divided Santa Fe carriageways past Hedge Lane to Persimmon Drive. Road and residential placement comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, with frontage and tree cover informed by [Johnson County aerial imagery](https://maps.jocogov.org/arcgis/rest/services/Imagery_Other/MapServer). The game uses simplified footprints for 137 homes and 17 building sections. Rooflines, colour, house elevations and many signs are interpretations. Some businesses may have changed.
+
+| Tour stop | Reference |
+| --- | --- |
+| West Market | [Retail site plan](https://images1.showcase.com/d2/CmJPQo5LS--2zDOmQKmfzQEk-fm8f9K6WF4kRi2hYg4/document.pdf) |
+| CommunityAmerica | [West Olathe branch](https://www.communityamerica.com/locations/west-olathe) |
+| Firestone Complete Auto Care | [1200 W Santa Fe](https://www.firestonecompleteautocare.com/kansas/olathe/1200-w-santa-fe-st/) |
+| Rolling Ridge Trail | [TrailLink](https://www.traillink.com/trail/rolling-ridge-trail/) |
+| Westside Church of the Nazarene | [Church directory](https://www.olathewestside.org/contact) |
+| Olathe West High School | [School](https://west.olatheschools.org/discover-olathe-west/our-school) · [Exterior study](https://aap-kc.com/portfolios/olathe-usd-233/) · [Construction photographs](https://tilt-up.org/projects/profile/?id=5533) |
+
+## After Hours
+
+Neon Comet is an original fictional arcade game. Its placement, the laundry interior and all the people are invented. The embedded [portrait mesh](art/portrait.json) contains face and hand regions adapted from MakeHuman's [CC0 base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) and [CC0 adult target](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/targets/macrodetails/caucasian-male-young.target). [Asset licensing](https://www.makehumancommunity.org/about/license.html). The joint hierarchy, geometry for clothing and accessories, skinning, movement and game logic are original to this project.
