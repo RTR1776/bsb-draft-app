@@ -14,13 +14,15 @@ def pack(s):
  pos=s.index(start)+len(start)
  s=s[:pos]+'data:image/webp;base64,'+base64.b64encode((here/'olathe-group.webp').read_bytes()).decode()+s[s.index("';",pos):]
  start,end='// BEGIN KANSAS AVENUE','// END KANSAS AVENUE'
- code=(here/'kansas-avenue.js').read_text().replace('  // INSERT WEST',(here/'west.js').read_text()).replace('  // INSERT HEDGE',(here/'hedge.js').read_text()).replace('  // INSERT LAUNDRY',(here/'laundry.js').read_text())
+ code=(here/'kansas-avenue.js').read_text().replace('  // INSERT WEST',(here/'west.js').read_text()).replace('  // INSERT HEDGE',(here/'hedge.js').read_text()).replace('  // INSERT BARBER',(here/'barber.js').read_text()).replace('  // INSERT LAUNDRY',(here/'laundry.js').read_text())
  s=s[:s.index(start)+len(start)]+'\n'+code+' '+s[s.index(end):]
  for marker,filename in [('WEST MAP','west-map.js'),('ROAD AI','driving.js'),('REALTIME LIGHTING','realism.js'),('FASTBACK','fastback.js'),('PEOPLE','people.js'),('WALK','walk.js'),('COMET','comet.js'),('NEIGHBORHOOD','neighborhood.js')]:
   start,end='// BEGIN '+marker,'// END '+marker
   code=(here/filename).read_text().replace('__WEST__',(here/'west-map.json').read_text().strip())
   if marker=='WEST MAP':code=code.replace('__HEDGE__',(here/'hedge.json').read_text().strip())
   if marker=='PEOPLE':code=code.replace('__PORTRAIT__',(here/'portrait.json').read_text().strip())
+  if marker=='PEOPLE':code+='\n'+(here/'grooming.js').read_text()
+  if marker=='WALK':code+='\n'+(here/'salon.js').read_text()
   s=s[:s.index(start)+len(start)]+'\n'+code+' '+s[s.index(end):]
  for image,file in [('cover','west-cover.webp'),('impactFrame','impact.webp')]:
   if not (here/file).exists():continue

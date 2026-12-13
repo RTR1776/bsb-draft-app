@@ -204,3 +204,41 @@ for(const s of westPart)for(let i=0;i<s.len-1;i+=1.5){
  expect(!hits(s.a[0]+a*s.dx,s.a[1]+a*s.dz,Math.atan2(s.dx,s.dz)),'westbound clearance at '+Math.round(s.a[0]+a*s.dx));
 }
 startHedge(true);expect(gpsDistance>3000&&gpsDistance<3195,'full west drive');console.log('PASS After Hours, arcade, return to car and west route',gpsDistance);
+
+// Walk the full block in both directions without teleporting the player or car.
+titleScreen();startSalon();expect(!foot&&!hits(pos.x,pos.z,pos.a)&&bySalon(),'salon parking');
+expect(world.blocked(-33,190.51)&&!walkSolid(-33,190.51),'pedestrian access only');
+expect(walkSolid(-36.67,189.7)&&walkSolid(-34.1,192.4)&&walkSolid(-31.15,191.33),'salon furnishings and facade');
+interact();hud();expect(salonDoor()&&foot&&canWalkBlock(),'sidewalk');
+interact();step(45);interact();expect(!walkingTo.length,'cancel walk');interact();
+step(90*10);hud();expect(atSeat()&&!walkingTo.length,'reach chair');
+const before=JSON.stringify(readLook());
+interact();expect(modal==='style'&&avatar.visible,'chair preview');
+$('cutHair').click();$('cutBeard').click();$('cutCoat').click();$('cutShades').click();
+expect(JSON.stringify(style)!==before&&JSON.stringify(readLook())===before,'preview cannot overwrite look');
+$('cancelCut').click();expect(!modal&&JSON.stringify(readLook())===before&&atSeat(),'dismiss preview');
+interact();style={hair:0,beard:0,shades:0,coat:0};
+const variations=new Set();
+for(let h=0;h<4;h++)for(let b=0;b<3;b++)for(let s=0;s<3;s++)for(let j=0;j<5;j++){
+ const v={hair:h,beard:b,shades:s,coat:j},code=lookLink(v);
+ expect(JSON.stringify(decodeLook(code))===JSON.stringify(v),'look roundtrip');variations.add(code);
+}
+expect(variations.size===180&&!decodeLook('#chair-4091')&&!decodeLook('#chair-1213x'),'validated look sharing');
+for(let i=0;i<4;i++)$('cutHair').click();
+expect(haircuts.size===4&&[...haircuts.values()].filter(o=>o.visible).length===1,'one cut visible');
+$('cutBeard').click();$('cutCoat').click();$('cutShades').click();$('saveCut').click();
+expect(lookLink(readLook())==='#chair-0111'&&!modal&&atSeat(),'keep customized character');
+expect(lookLink(JSON.parse(localStorage.getItem('olathe-night-shift-v1')).look)==='#chair-0111','persisted look');
+$('turnBack').click();step(90*10);hud();expect(!inShop()&&canWalkBlock()&&bySalon(),'exit salon');
+$('turnBack').click();step(90*12);hud();expect(nearDoor()&&foot&&!walkingTo.length,'walk south to laundry');
+interact();step(90*15);interact();expect(modal==='comet','arcade after barber');
+expect(challengeScore('#comet-1850')===1850&&!challengeScore('#comet-19')&&!challengeScore('#comet-100x'),'challenge validation');
+round.target=100;round.score=200;round.playing=true;round.time=.012;cometFrame(.032);
+expect(round.over&&!$('challenge').hidden&&$('cometHint').textContent.includes('beat it'),'beat the challenger');
+openComet();expect(round.target===100&&$('challenge').hidden,'challenge rematch');
+leaveComet();$('turnBack').click();step(90*16);hud();$('turnBack').click();step(90*12);hud();
+expect(salonDoor()&&canWalkBlock(),'return to barber');
+$('nextShop').click();expect(!foot&&bySalon()&&readLook().coat===1,'return to same car');
+titleScreen();startSalon(true);expect(modal==='style'&&atSeat(),'direct barber link');close();
+expect(!modal&&!$('hud').hidden&&!camera.view?.enabled,'restore perspective');
+console.log('PASS chair, 180 looks, score links and round trip on Kansas Avenue');

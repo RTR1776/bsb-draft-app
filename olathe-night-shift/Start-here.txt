@@ -1,10 +1,17 @@
 OLATHE NIGHT SHIFT
-After Hours | Pass-and-play challenge
+Kansas Avenue | Two shops and a friendly challenge
 
 Unzip this folder. Open Olathe-Night-Shift.html in a desktop browser with
 hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
+
+Start at Mike’s Barber Shop
+Choose Barber shop. Tap Get out, Walk inside and Take a seat or use E.
+Drag to turn. Tap rows or press 1 through 4 to change your hair, beard,
+glasses and jacket. Use C to zoom. Keep look saves it in your browser.
+Copy look link lets someone else preview your character on the public game.
+Walk out and choose To arcade to walk to the laundromat on the same block.
 
 Play Neon Comet together
 Choose After hours. At the curb, press E or tap Get out. Press E again
@@ -14,8 +21,9 @@ first-person view. You can take over the walk at any time with WASD.
 Press E or tap Play Neon Comet at the cabinet. Tap a star to start a
 30-second round. Pulse earns double points and Prism covers a wider
 area. Switch with Q or the on-screen button. Finish a round, then hand
-over the controls and see who can beat the local high score. Choose
-Exit, Walk out and Get in to head back to the street.
+over the controls or use Copy challenge link to send your score to beat.
+Choose Exit and Walk out. If you parked at Mike’s, choose To barber to
+head back to your car. Shared links open the online game.
 
 Westbound
 Choose Drive west for the full 1.9-mile sunset run to Persimmon Drive,
