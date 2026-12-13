@@ -95,3 +95,11 @@ Neon Comet is an original fictional arcade game. Its placement, the laundry inte
 ## Mike’s Barber Shop
 
 The street placement follows the [219 S Kansas Ave listing](https://www.yellowpages.com/olathe-ks/mip/mikes-barber-shop-11679598) and the existing commercial row. The shop interior, barber character, lighting, decorations and customization service are original game designs. They do not portray a specific employee or reproduce the actual floor plan. The adjacent walkable laundry and the arcade challenge are part of the same fictional game world.
+
+## Northgate, 119th Street and Mill Creek
+
+The game depicts a completed, driveable version of the extension. Its construction state, lane widths, heights and access restrictions are game choices. Use the [City of Olathe project page](https://www.olatheks.gov/government/public-works/road-closures-construction-projects/119th-st-extension-project) and [city project material](https://www.olatheks.gov/home/showpublisheddocument/21051/638264138860370000#page=8) for context.
+
+[OpenStreetMap contributors](https://www.openstreetmap.org/#map=16/38.9123/-94.8091) supplied the centre lines, track bends, creek and building footprints. The derived data in `art/north.json` is available under the [Open Database License](https://www.openstreetmap.org/copyright). Each road includes its source way IDs. Coordinates use a local metre grid centred at 38.8815° N, 94.8205° W. The 88 polylines add about 38.4 km of mapped driving lines, counting each side of divided streets separately. The full guided ride travels 7.42 km. The original street graph joins the extension at Northgate, Woodland and Iowa.
+
+The 911 building outlines are simplified, oriented rectangles fitted to mapped footprints. Roofs, façades, plantings and colours are interpretations. The metal ribbons in the Northgate island are an original game sculpture. Prairie Rail is a fictional operator. Its train uses one of the mapped tracks, with simulated equipment, timing and traffic. This is a game map and should not be used for navigation.

@@ -242,3 +242,43 @@ $('nextShop').click();expect(!foot&&bySalon()&&readLook().coat===1,'return to sa
 titleScreen();startSalon(true);expect(modal==='style'&&atSeat(),'direct barber link');close();
 expect(!modal&&!$('hud').hidden&&!camera.view?.enabled,'restore perspective');
 console.log('PASS chair, 180 looks, score links and round trip on Kansas Avenue');
+
+// Check both the routable street graph and the exact path followed by the tour.
+titleScreen();$('northStart').click();expect(modal==='north','119th start menu');
+$('ride-north').click();
+expect(northRide.auto&&car===trailAssets.rig&&car.userData.wheels.length===4,'Trail 4x4');
+expect(network.path(origin,world.nearest(914,-3464)).length>10,'downtown to overpass');
+expect(loopRoad.len>7300&&loopRoad.len<7600,'Northgate and Iowa drive length');
+for(let d=0;d<loopRoad.len;d+=1){
+ const p=loopRoad.pose(d),q=world.nearest(p.x,p.z);
+ expect(q.dist<=q.seg.w/2,'off road at '+d);
+ expect(!hits(p.x,p.z,p.a),'route obstacle at '+d)
+}
+for(const [x,z] of north.circles)expect(north.blocked(x,z),'roundabout island');
+startNorth('119th');step(90);moveTrain(1);hud();
+expect(northRide.auto&&speed>0&&car.position.y>10&&!$('railbar').hidden,'elevated drive');
+expect(trailAssets.consist.length===32&&trailAssets.consist[0].obj.position.y<.3,'freight cars');
+const initialRailZ=trailAssets.consist[0].obj.position.z;
+moveTrain(.5);expect(trailAssets.consist[0].obj.position.z>initialRailZ+5,'southbound motion');
+trainS=haroldStation;expect(railCrossing(north.trackX(-1859),-1859),'occupied crossing');
+trainS=bridgeStation;expect(!railCrossing(north.trackX(-1859),-1859),'open crossing');
+$('railCam').click();expect(northRide.view===2,'rail view');
+keys.add('w');step(8);keys.clear();expect(!northRide.auto&&!northRide.view,'takeover');
+speed=0;toggleFoot();step(3);hud();
+expect(foot&&avatar.position.y>10&&$('railbar').hidden,'walk on 119th');
+toggleFoot();expect(!foot&&car===trailAssets.rig,'re-enter 4x4');
+$('takeWheel').click();expect(northRide.auto,'resume');
+startNorth('roundabout');
+for(let j=0;j<40;j++){step(90);moveTrain(1)}
+expect(northRide.s>overpassStation,'roundabout to bridge');
+startNorth('nelson');
+expect(northRide.road===twinRoad&&northRide.first>0,'Nelson entrance');
+for(let d=0;d<overpassStation-nelsonStart;d+=1){
+ const p=twinRoad.pose(d);
+ expect(!hits(p.x,p.z,p.a),'Nelson obstacle at '+d)
+}
+for(let j=0;j<64;j++){step(90);moveTrain(1)}
+expect(northRide.s>overpassStation,'both roundabouts to the bridge');
+startNorth('train');expect(northRide.view===2,'direct train entry');
+titleScreen();expect(!northRide&&!trailAssets.rig.visible&&$('railbar').hidden,'exit north');
+console.log('PASS 119th bridge, train, guided route, takeover and walking');

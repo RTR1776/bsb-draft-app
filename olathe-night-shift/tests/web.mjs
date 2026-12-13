@@ -7,9 +7,9 @@ const source=readFileSync('index.html','utf8'), web=readFileSync('public/index.h
 assert(web.includes('href="./classic.html"') && web.includes('href="./app.webmanifest"'));
 assert(web.includes('id="impactTest"') && web.includes('id="pursuit"'));
 assert(web.length < source.length*.3);
-for(const hash of ['#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
-for(const name of ['barberStart','saveCut','cancelCut','copyLook','challenge','afterHours','interact','turnBack','cometCanvas','cometGun','cometExit'])assert(web.includes('id="'+name+'"'),name);
-assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE)__/.test(web));
+for(const hash of ['#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
+for(const name of ['northStart','railCam','takeWheel','rideAgain','barberStart','saveCut','cancelCut','copyLook','challenge','afterHours','interact','turnBack','cometCanvas','cometGun','cometExit'])assert(web.includes('id="'+name+'"'),name);
+assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK)__/.test(web));
 let images=0;
 for(const [,format,encoded] of source.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]+)/g)){
   const bytes=Buffer.from(encoded,'base64');

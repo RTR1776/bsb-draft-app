@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Olathe Night Shift",
   "short_name": "Night Shift",
-  "description": "Explore 41 Olathe stops, race the circuit or head west on Santa Fe to Parker in a police pursuit.",
+  "description": "Cross the 119th Street bridge in a 4×4, follow a freight train, or explore downtown Olathe on foot.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

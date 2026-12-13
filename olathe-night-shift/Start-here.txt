@@ -1,10 +1,18 @@
 OLATHE NIGHT SHIFT
-Kansas Avenue | Two shops and a friendly challenge
+119th Street | The Mill Creek crossing
 
 Unzip this folder. Open Olathe-Night-Shift.html in a desktop browser with
 hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
+
+First ride
+Choose 119th St and Mill Creek bridge. The 4x4 starts moving on its own.
+Tap Train cam to follow the locomotive, or Take wheel to drive. The arrow
+keys, WASD or the touch controls also take over. Stop and press E to walk.
+Routes lets you start at the roundabout, go back to the train, or ride
+4.6 miles from Kansas Avenue up Northgate and back down Iowa Street.
+The new Mill-Creek.blend includes bridge barriers and riverbank planting.
 
 Start at Mike’s Barber Shop
 Choose Barber shop. Tap Get out, Walk inside and Take a seat or use E.
