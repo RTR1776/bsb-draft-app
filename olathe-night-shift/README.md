@@ -4,6 +4,36 @@
 
 ![Trail 4×4 and southbound freight over Mill Creek](art/screens/119th.jpg)
 
+## 119th to Hy-Vee preview
+
+Choose **119th St** and then **119th to Hy-Vee**. The 4×4 crosses Mill Creek, rounds Northgate and heads east through Ridgeview. It turns into the store drive and stops by the crosswalks. The guided trip covers about 1.03 miles in 2 minutes 15 seconds of game time.
+
+| Start on the preview host | What to try |
+| --- | --- |
+| `/#ridgeview` | Ride from the bridge. Switch to **Aerial**, or steer, brake or accelerate to take the wheel. Use **Resume tour** near the route. |
+| `/#shops` | Start near Millcreek Center and pass the stores on both sides of 119th. |
+| `/#hyvee` | Use **Walk to doors** and hold **Walk** or **W**. **Back to car** walks back and gets in. Press **Go** or **W** to drive away. The store is an exterior. |
+| `/ridgeview.html` | Compare the previous road end, parking lot approach and storefront using matched in-game views. |
+
+![Trail 4×4 at the Ridgeview store entrance](comparison/hyvee-after.jpg)
+
+The comparison uses 1408 × 792 WebGL frames with controls hidden. The baseline is the courthouse preview at `18dc494`. Both builds use identical vehicle transforms, camera positions, fields of view, times and weather. The old map stopped near Sonic. We placed the camera and vehicle beyond the old playable area for the two Hy-Vee comparisons. The images stay out of the gameplay download and precache.
+
+### Rebuilding Ridgeview
+
+The grocery exterior uses a 239,037-byte mesh kit with baked vertex occlusion. The in-game renderer supplies lettering, glass reflections and time-dependent lighting. The shelves disappear at distance. Nearby buildings share material batches and the parked vehicles share two meshes. The 47 map outlines and 17 road sections are in `art/ridgeview.json`. See [location and source notes](LOCATIONS.md). The map compiler takes an OpenStreetMap API v0.6 XML extract with the bounds in `tools/ridgeview_map.py`.
+
+Open `art/Ridgeview-Hy-Vee.blend` in Blender 4.3, retaining the origin, scale and object passes. Export edits from the game directory with the following commands.
+
+    blender -b art/Ridgeview-Hy-Vee.blend -t 2 --python-exit-code 1 -P art/hyvee_scene.py -- export
+    python art/pack.py
+    node build-web.mjs
+    node tests/web.mjs
+    node tests/check.js
+    python -m http.server 8080 -d public
+
+Running the Blender script without `-- export` recreates the base model and anchor data. Keep a separate copy of manual edits before regenerating. Run `python art/release.py` before the web build when refreshing the offline ZIP.
+
 ## Johnson County Courthouse preview
 
 Open `/#court` on the preview host to start in the car on West Santa Fe at 6:44 PM. Hold **Go** or **W** to drive west. Choose **Walk to entrance** and hold **Walk** to climb the stairs. The glass doors mark the end of the playable exterior. Use `/#steps` to start on the plaza, `/#courthouse` for the viewpoint slider, or `/#library` to return to the library.

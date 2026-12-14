@@ -25,6 +25,7 @@ with ZipFile(bundle, 'w', compression=ZIP_DEFLATED, compresslevel=6) as z:
     z.write(art / 'Mill-Creek.blend', 'Mill-Creek.blend')
     z.write(art / 'Downtown-Library.blend', 'Downtown-Library.blend')
     z.write(art / 'County-Courthouse.blend', 'County-Courthouse.blend')
+    z.write(art / 'Ridgeview-Hy-Vee.blend', 'Ridgeview-Hy-Vee.blend')
     z.write(root / 'Start-here.txt', 'Start-here.txt')
     z.write(page, 'Olathe-Night-Shift.html')
     z.write(out / 'West-Santa-Fe.blend', 'West-Santa-Fe.blend')

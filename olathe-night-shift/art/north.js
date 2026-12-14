@@ -85,6 +85,7 @@
    const marsh=(g,x,z,a,w,h,d,c=0xffffff)=>instance(g,x,0,z,w,h,d,c,a,0,0,weathered);
    // Creekside riparian ground and field texture.
    for(let i=0;i<13;i++)for(let j=0;j<15;j++)ground(-1130+i*260,-1025-j*250,260,250,-.042,[0xc9c3a3,0xb2b794,0xaebc9c,0xcfc7a6][Math.floor(rand()*4)]);
+   for(let i=0;i<3;i++)for(let j=0;j<5;j++)ground(2250+260*i,-3000-250*j,260,250,-.042,0xb6b891);
    trace(n.stream,false,(at,band,d,l,x,z,a)=>{
     band(0,17,-.021,0x696342,solid,0,l,true);
     band(0,11.8,-.003,0xffffff,current,0,l,true);
@@ -130,8 +131,8 @@
     trace(r.points,rim,(at,band,start,l,x,z,a)=>{
      const deck=x>=849&&x<=1008&&z< -3400;
      const crown=H(x,z),outer=w/2+(major?1.56:.83);
-     band(0,outer*2,.026,deck?0xb7af9f:0xcac0ac,sidewalk);
-     band(0,w+.42,.041,0x8c8881);
+     if(!r.lot)band(0,outer*2,.026,deck?0xb7af9f:0xcac0ac,sidewalk);
+     if(!r.lot)band(0,w+.42,.041,0x8c8881);
      band(0,w,.061+(rim?.015:0),rim?0x535359:deck?0x64656a:0x50535a,pavement);
      if(!deck&&crown>.001){
       for(const k of [-1,1]){
@@ -140,7 +141,10 @@
        quad(turf,at(0,edge,-.13),at(l,edge,-.13),at(l,base,-.07,true),at(0,base,-.07,true),0xb2b77f,[0,0,0,l/6,3,l/6,3,0])
       }
      }
-     if(w<7)return;
+     if(w<7||r.lot)return;
+     if(x>1824&&x<1843&&Math.abs(z+3473)<17)return;
+     if(r.ridge&&((Math.abs(z+3473)<21&&[1426,2004,2439].some(u=>Math.abs(x-u)<18))||
+       r.key==='marketE'&&x>2134&&x<2237))return;
      // White edgelines stop at yield entries instead of cutting across the circle.
      const nearby=n.circles.find(([X,Z,r])=>Math.abs(Math.hypot(x-X,z-Z)-r)<(rim?6:7));
      const h=rim?.104:.093;
@@ -154,6 +158,7 @@
       if(w>10)for(const side of [-1,1])band(side*(w/2-.49),.122,h,white)
      }
      if(deck||rim)return;
+     if(r.key==='marketE'||r.key==='marketW')return;
      const spacing=z< -3100?48:83;
      for(let t=Math.ceil((start+2)/spacing)*spacing-start;t<l;t+=spacing){
       const [X,,Z]=at(t,-outer+.16,0);
@@ -336,12 +341,12 @@
     }
    }
    function plant(x,z,h){
-    if(z> -915||Math.abs(x-n.trackX(z)+2.28)<9||blocked(x,z))return;
+    if(x>1395&&z< -3260||z> -915||Math.abs(x-n.trackX(z)+2.28)<9||blocked(x,z))return;
     const q=(grid.get(key(x,z))||[]).length?nearest(x,z):null;
     if(q&&(q.dist<q.seg.w*.5+3.1||H(x,z)>0&&q.dist<26))return;
     tree(x,z,h)
    }
-   for(const r of n.roads)if(!r.ring&&!r.key.startsWith('slip'))for(let i=1;i<r.points.length;i++){
+   for(const r of n.roads)if(!r.ridge&&!r.ring&&!r.key.startsWith('slip'))for(let i=1;i<r.points.length;i++){
     const a=r.points[i-1],b=r.points[i],[u,v]=unit(a,b),len=Math.hypot(b[0]-a[0],b[1]-a[1]);
     for(let j=rand()*18;j<len;j+=11+rand()*19){
      const k=(rand()>.5?1:-1)*(r.w/2+5+rand()*9);

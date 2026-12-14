@@ -5,3 +5,5 @@ Downtown Olathe extract from the OpenStreetMap API, November 26, 2026. Roads, fo
 Landmark references include the City of Olathe, Olathe Public Library, Johnson County and Treanor's Johnson County Courthouse project.
 
 The After Hours extension uses additional OpenStreetMap road, trail and building data west of Parker through Persimmon Drive, with Johnson County AIMS aerial references. All new elevations and interior layouts are artistic reconstructions.
+
+119th Street at Ridgeview uses roads, service drives and 47 selected building outlines from OpenStreetMap contributors under ODbL 1.0. See the links above. The projected data is in art/ridgeview.json. Building heights, tenant arrangements, parking stripes, trees, traffic and facade details are artistic estimates.

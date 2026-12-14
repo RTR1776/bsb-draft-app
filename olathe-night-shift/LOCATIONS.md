@@ -107,3 +107,15 @@ The 911 building outlines are simplified, oriented rectangles fitted to mapped f
 ## Johnson County Courthouse on Santa Fe
 
 The [county project page](https://www.jocogov.org/department/county-managers-office/county-projects/facility-projects/courthouse-project), [Treanor photographs](https://treanor.design/portfolio/johnson-county-courthouse/) and [PCI project profile](https://pci.org/ProjectProfile?ID=240666) informed the exterior. The original Blender model follows the game map at a 140-foot (42.672 m) height datum. The arc, glazing, recessed windows, steel supports and plaza spacing are visual estimates. The rear is simplified and the suggested lobby and hanging artwork are original scenery. No reference photography is included in the game model.
+
+## 119th Street and Ridgeview
+
+The eastbound extension joins the previous Mill Creek road at the western end of Millcreek Center. Street centerlines, access drives and 47 building outlines come from [OpenStreetMap](https://www.openstreetmap.org/copyright). The selection includes 24 commercial outlines, four campus buildings and 19 residential outlines. The outlying garden apartments include a few extra wings for depth. Building heights, materials, planting, parking layout and placements of individual businesses are interpretations for the game.
+
+| Reference | Details used |
+| --- | --- |
+| [Hy-Vee store directory](https://www.hy-vee.com/stores/Detail.aspx?s=501) | Ridgeview store at 18101 W 119th St |
+| [Storefront photos](https://www.loc8nearme.com/kansas/olathe/hy-vee/1044670/) | Stepped brick frontage, red lettering, transoms and green awnings |
+| [Olathe Chamber shopping centers](https://olathe.org/economic-development-council/business-industrial-parks/shopping-centers/) | Shopping clusters around the intersection |
+
+The game uses original meshes and lettering. The exterior is the playable destination. Window displays suggest the interior. Store names and placements approximate the area and may differ from current tenants.

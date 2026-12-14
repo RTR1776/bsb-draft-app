@@ -2,6 +2,11 @@
 // decks have an independent game elevation profile above the rail corridor.
 {
  const n=data.north=__NORTH__;
+ n.market=__RIDGEVIEW_MAP__;
+ n.roads.push(...n.market.roads);
+ data.buildings.push(...n.market.buildings);
+ // The earlier health department proxy is now covered by its full outline.
+ n.homes=n.homes.filter(([x,z])=>x!==1529.5||z!==-3597.6);
  n.by=Object.fromEntries(n.roads.map(r=>[r.key,r.points]));
  data.roads.push(...n.roads);
  const ramp=t=>t<0?0:t>1?1:t*t*(3-2*t);

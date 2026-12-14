@@ -1,10 +1,22 @@
 OLATHE NIGHT SHIFT
-119th Street | The Mill Creek crossing
+119th Street | Mill Creek to Ridgeview
 
 Unzip this folder. Open Olathe-Night-Shift.html in a desktop browser with
 hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
+
+119th to Hy-Vee
+Choose 119th St, then 119th to Hy-Vee. Your 4x4 crosses Mill Creek,
+takes the roundabout and drives east through Ridgeview to the store.
+Allow about 2 minutes 15 seconds. Tap Aerial to look over the shopping
+centers. Steer or press Go or W to take over. Resume tour works when
+you are close to the route. At the curb, try Walk to doors, then
+Back to car. The storefront is an exterior and the doors stay closed.
+
+Add #ridgeview to the game URL to start on the bridge. Use #shops to
+skip to the stores or #hyvee to start parked at 18101 W 119th Street.
+Ridgeview-Hy-Vee.blend contains the editable grocery model.
 
 Johnson County Courthouse preview
 Choose Johnson County Courthouse in City tour, or add #courthouse to

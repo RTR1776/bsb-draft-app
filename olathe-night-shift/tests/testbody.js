@@ -352,3 +352,32 @@ titleScreen();startNorth('119th');cameraUpdate(0);skyUpdate(0);
 expect(!courthouse.visible,'distant courthouse must be culled');
 titleScreen();
 console.log('PASS Courthouse, drive, foot, steps, doors, distance culling and',courtTris,'triangles');
+
+const marketModel=scene.getObjectByName('Ridgeview • Hy-Vee');
+expect(marketModel&&!marketModel.visible,'Ridgeview is culled downtown');
+expect(north.market.buildings.length===47&&north.market.roads.length===17,'Ridgeview map coverage');
+expect(world.ridgeBlock.parked.length>200,'parking lots');
+startNorth('ridgeview');cameraUpdate(0);skyUpdate(0);
+expect(marketRoad.len>1650&&marketRoad.len<1660&&northRide.auto&&!marketModel.visible,'Mill Creek start');
+for(let s=0;s<marketRoad.len;s+=.75){
+ const p=marketRoad.pose(s),q=world.nearest(p.x,p.z);
+ expect(q.dist<=q.seg.w/2+.3&&!hits(p.x,p.z,p.a),'obstruction or missing pavement at '+s);
+}
+$('railCam').click();cameraUpdate(0);expect(northRide.view===1,'market aerial');
+$('railCam').click();expect(northRide.view===0,'market chase camera');
+step(90);keys.add('w');step(6);keys.clear();expect(!northRide.auto,'market takeover');
+$('takeWheel').click();expect(northRide.auto,'market resume');
+step(90*142);hud();cameraUpdate(0);skyUpdate(0);
+expect(!northRide&&atMarket()&&marketModel.visible&&marketModel.getObjectByName('Hy-Vee / stock').visible,'Hy-Vee arrival');
+expect(!$('gardenWalk').hidden&&$('gardenWalk').textContent==='Walk to doors','frontage button');
+$('gardenWalk').click();step(2);hud();cameraUpdate(0);
+expect(foot&&marketReturn()&&!$('nextShop').hidden,'walk and return actions');
+keys.add('w');step(390);keys.clear();
+expect(pos.z< -3323&&pos.z> -3324.2&&avatar.visible,'entrance collision');
+$('nextShop').click();step(90*14);hud();expect(atMarket()&&!foot&&!walkingTo.length,'return to parked vehicle');
+keys.add('w');step(120);keys.clear();expect(pos.x<2192&&!curbView&&speed>0,'drive away from store');
+titleScreen();startNorth('shops');hud();expect(northRide.auto&&Math.abs(pos.x-1726)<2,'shops start');
+$('rideAgain').click();$('ride-hyvee').click();hud();expect(atMarket()&&!foot&&!northRide,'store start');
+titleScreen();cameraUpdate(0);skyUpdate(0);
+expect(!marketModel.visible,'cull grocery on return to downtown');
+console.log('PASS Ridgeview, 47 footprints, 17 road sections,',world.ridgeBlock.parked.length,'parked cars, guided drive, takeover, return and walking');

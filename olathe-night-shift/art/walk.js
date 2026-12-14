@@ -69,6 +69,9 @@ function walkStep(dt,steer,input){
   walk=Math.abs(diff)<.07?1:0;
   if(Math.hypot(dx,dz)<.065){
    walkingTo.shift();walk=0;
+   if(!walkingTo.length&&walkingAim==='return'){
+    speed=0;toggleFoot();cameraSnap=true;tickHUD=99;return
+   }
    if(!walkingTo.length){pos.a=inSalon()?Math.PI:prior||walkingAim? -Math.PI/2:Math.PI/2;tickHUD=99}
   }
  }else pos.a+=steer*dt*(prior?2.25:2.6);
@@ -125,7 +128,8 @@ function walkCamera(){
  // Raise the gaze gradually while approaching the tower from the plaza.
  const libraryPitch=clamp(1-Math.abs(pos.x-243)/31,0,1)*clamp(1-Math.abs(pos.z+249)/22,0,1)*Math.max(0,-c);
  const courtPitch=clamp(1-Math.abs(pos.x-42)/37,0,1)*clamp(1-Math.abs(pos.z+243)/23,0,1)*Math.max(0,-c);
- const pitch=viewTilt+.173*libraryPitch+.254*courtPitch;
+ const marketPitch=clamp(1-Math.abs(pos.x-2195)/46,0,1)*clamp(1-Math.abs(pos.z+3332)/21,0,1)*Math.max(0,c);
+ const pitch=viewTilt+.173*libraryPitch+.254*courtPitch+.246*marketPitch;
  const grade=world.courtBlock.grade(pos.x,pos.z);
  let ahead=fp?4.5:2.48;
  desiredLook.set(pos.x+s*ahead,(fp?1.648:1.254)+pitch*ahead+grade,pos.z+c*ahead);
@@ -155,6 +159,20 @@ function walkLight(dt){
  if(room.visible)for(const lamp of room.children)lamp.intensity=(.95+lightLevel.value*1.11)*(lamp.position.x< -48?1.55:1);
  if(insideWash(camera.position.x,camera.position.z))rainLines.visible=false
 }
+function marketReturn(){
+ const parked=car.position;
+ return foot&&pos.x>2174&&pos.x<2215&&pos.z> -3329.5&&pos.z< -3322&&
+  Math.abs(parked.x-2194.4)<22&&Math.abs(parked.z+3332)<1.9
+}
+function returnAcrossWalk(){
+ keys.clear();viewTurn=viewTilt=0;
+ // Cross the gap between the two lines of bollards before turning.
+ const lane=pos.x>2194?2208.89:2180.13;
+ walkingTo=[];
+ if(pos.z> -3326.73)walkingTo.push([pos.z> -3325.25?lane:pos.x,pos.z]);
+ walkingTo.push([Math.abs(pos.x-lane)<2?lane:pos.x,-3328.48],[car.position.x,-3328.48,'return']);
+ tickHUD=99
+}
 function footUI(){
  const atCar=foot&&!inShop()&&cars.some(o=>o.visible&&!o.userData.npc&&Math.hypot(pos.x-o.position.x,pos.z-o.position.z)<4.4);
  const walk=nearDoor()||salonDoor();
@@ -164,9 +182,17 @@ function footUI(){
  const cross=canWalkBlock();
  $('turnBack').hidden=!!walkingTo.length||!(atSeat()||atCabinet()||cross||atCar&&walk);
  $('turnBack').textContent=atSeat()||atCabinet()?'Walk out':cross?(bySalon()?'To arcade':'To barber'):'Get in car';
- $('nextShop').hidden=!cross||!atCar||!walk||!!walkingTo.length;
+ const toCar=marketReturn()&&!atCar;
+ $('nextShop').hidden=!!walkingTo.length||(!toCar&&(!cross||!atCar||!walk));
+ $('nextShop').textContent=toCar?'Back to car':'Get in car';
  $('forwardKey').textContent=foot?'Walk':'Go';$('reverseKey').textContent=foot?'Back':'Brake';
  if(!foot&&!near)return;
+ if(foot&&!target&&!active&&pos.x>2143&&pos.x<2253&&pos.z> -3440&&pos.z< -3243){
+  $('dispatchlabel').textContent='18101 W 119TH ST';
+  $('objective').textContent='Hy-Vee • Ridgeview';
+  $('subobjective').textContent=walkingTo.length?'Walking back to your car':'Walk along the storefront or return to your car.';
+  return
+ }
  if(foot&&!target&&!active&&pos.x>8&&pos.x<81&&pos.z>-277&&pos.z<-235){
   $('dispatchlabel').textContent=flat?'2D MAP · WEBGL UNAVAILABLE':'150 W SANTA FE ST';
   $('objective').textContent='Courthouse plaza';
@@ -203,7 +229,7 @@ function interact(){
  tickHUD=99
 }
 $('interact').onclick=interact;$('turnBack').onclick=()=>atSeat()?walkSalon():atCabinet()?walkToRoom():canWalkBlock()?walkBlock():toggleFoot();
-$('nextShop').onclick=toggleFoot;
+$('nextShop').onclick=()=>marketReturn()?returnAcrossWalk():toggleFoot();
 $('afterHours').onclick=()=>startWalk();
 const dragSurface=$('view');
 dragSurface.addEventListener('pointerdown',e=>{

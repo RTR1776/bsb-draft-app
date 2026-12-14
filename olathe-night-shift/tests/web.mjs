@@ -7,9 +7,9 @@ const source=readFileSync('index.html','utf8'), web=readFileSync('public/index.h
 assert(web.includes('href="./classic.html"') && web.includes('href="./app.webmanifest"'));
 assert(web.includes('id="impactTest"') && web.includes('id="pursuit"'));
 assert(web.length < source.length*.3);
-for(const hash of ['#court','#courthouse','#steps','#library','#coffee','#plaza','#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
+for(const hash of ['#ridgeview','#shops','#hyvee','#court','#courthouse','#steps','#library','#coffee','#plaza','#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
 for(const name of ['northStart','railCam','takeWheel','rideAgain','barberStart','saveCut','cancelCut','copyLook','challenge','afterHours','interact','turnBack','cometCanvas','cometGun','cometExit'])assert(web.includes('id="'+name+'"'),name);
-assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK|LIBRARY_KIT|COURTHOUSE)__/.test(web));
+assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK|LIBRARY_KIT|HYVEE_KIT|RIDGEVIEW_MAP|COURTHOUSE)__/.test(web));
 let images=0;
 for(const [,format,encoded] of source.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]+)/g)){
   const bytes=Buffer.from(encoded,'base64');
@@ -43,4 +43,17 @@ for(const name of ['court-before','court-after','court-day-before','court-day-af
   assert(!web.includes(name+'.jpg')&&!sw.includes(name+'.jpg'),'comparison should stay off the play path');
 }
 assert(statSync('art/courthouse.json').size<340*1024);
-console.log('Verified both comparisons and landmark size budgets');
+assert(statSync('art/hyvee.json').size<280*1024);
+console.log('Verified library and courthouse comparisons and landmark size budgets');
+
+const driveCompare=readFileSync('public/ridgeview.html','utf8');
+for(const link of ['#ridgeview','#shops','#hyvee'])assert(driveCompare.includes('href="./'+link+'"'));
+for(const view of ['ridgeview','pickup','hyvee']){
+  assert(driveCompare.includes('data-view="'+view+'"'));
+  for(const suffix of ['-before.jpg','-after.jpg']){
+    const file=view+suffix;
+    assert(statSync('public/'+file).size>10000);
+    assert(!web.includes(file)&&!sw.includes(file),'route captures should stay off the play path');
+  }
+}
+console.log('Verified 119th route links and six comparison captures');
