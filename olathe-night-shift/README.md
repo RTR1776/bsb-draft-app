@@ -1,14 +1,16 @@
 # Olathe Night Shift
 
+[Play 119th Street to Hy-Vee](https://olathe-night-shift.vercel.app/#ridgeview) · [Developer handoff](HANDOFF.md)
+
 [Cross the 119th Street bridge](https://olathe-night-shift.vercel.app/#119th) · [Both roundabouts](https://olathe-night-shift.vercel.app/#nelson) · [Drive the roundabout](https://olathe-night-shift.vercel.app/#roundabout) · [Follow Prairie Rail](https://olathe-night-shift.vercel.app/#train) · [Start on Kansas Avenue](https://olathe-night-shift.vercel.app/#north)
 
 ![Trail 4×4 and southbound freight over Mill Creek](art/screens/119th.jpg)
 
-## 119th to Hy-Vee preview
+## 119th to Hy-Vee
 
 Choose **119th St** and then **119th to Hy-Vee**. The 4×4 crosses Mill Creek, rounds Northgate and heads east through Ridgeview. It turns into the store drive and stops by the crosswalks. The guided trip covers about 1.03 miles in 2 minutes 15 seconds of game time.
 
-| Start on the preview host | What to try |
+| Start on the live site | What to try |
 | --- | --- |
 | `/#ridgeview` | Ride from the bridge. Switch to **Aerial**, or steer, brake or accelerate to take the wheel. Use **Resume tour** near the route. |
 | `/#shops` | Start near Millcreek Center and pass the stores on both sides of 119th. |
