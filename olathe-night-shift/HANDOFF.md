@@ -1,14 +1,23 @@
-# Olathe Night Shift: Ridgeview handoff
+# Olathe Night Shift
+
+## Lone Elm and College Boulevard
+
+The current westbound drive runs from the Hy-Vee curb to Foxfield. A linked drive goes from Foxfield through the Shops of Sunnybrook to Olathe Northwest. [Preview the five starts](https://olathe-night-shift.vercel.app/drive.html). Production builds from the game folder in the publishing repository. Run the commands below from the folder containing this file.
+
+The game includes two new source modules in the offline page. Edit the shared courts, school, commercial façades, parking and scenery in `art/foxfield.js`. Edit the guided paths, camera cues and stop labels in `art/fox-ride.js`. Integrations are in `art/north.js`, `art/north-map.js`, `art/rail-run.js`, `art/ridgeview.js` and the unpacked sections of `index.html`. Run `python3 art/pack.py` after source edits. Run `python3 art/release.py` to refresh the downloadable build. The new geometry is procedural and is included in the game HTML.
+
+## Previous Ridgeview release
 
 - **Play (no sign-in):** [119th Street to Hy-Vee](https://olathe-night-shift.vercel.app/#ridgeview). Also try [Downtown Library](https://olathe-night-shift.vercel.app/#library), [Courthouse](https://olathe-night-shift.vercel.app/#court), and [the storefront](https://olathe-night-shift.vercel.app/#hyvee).
-- **Released game source:** [9fe1570](https://github.com/RTR1776/bsb-draft-app/tree/9fe1570efba6b8410558744c0f0e0ba04314ee44/olathe-night-shift). Use the `olathe-ridgeview-preview` branch for this work. This game lives in `olathe-night-shift/`; keep changes separate from the unrelated draft app.
-- **Offline:** Download [Olathe-Play.zip](https://olathe-night-shift.vercel.app/Olathe-Play.zip), unzip, and open its `index.html` locally.
+- **Released game source:** [9fe1570](https://github.com/RTR1776/bsb-draft-app/tree/9fe1570efba6b8410558744c0f0e0ba04314ee44/olathe-night-shift). The original source came from the [olathe-ridgeview-preview branch](https://github.com/RTR1776/bsb-draft-app/tree/olathe-ridgeview-preview/olathe-night-shift) at 640310b. The local copy has the same game files at its root.
+- **Offline:** Download [Olathe-Play.zip](https://olathe-night-shift.vercel.app/Olathe-Play.zip), unzip, and open `Olathe-Night-Shift.html` locally. In either version, choose **Pause → Graphics → High** for the highest detail in WebGL. Touch devices default to Balanced.
 
 ## Start here
 
-From `olathe-night-shift/`, use Node 20+ and Python 3:
+Run these commands from the repository root with Node 20 or newer and Python 3. The first command restores the two large Blender files and the offline ZIP from checked bundles.
 
 ```sh
+python3 art/bundles.py
 node build-web.mjs
 node tests/web.mjs
 python3 -m http.server 8080 -d public

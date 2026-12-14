@@ -1,3 +1,12 @@
+# 119th Street, Foxfield and Sunnybrook
+
+The new district follows [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) street centerlines, building footprints and parking aisles. © OpenStreetMap contributors, ODbL 1.0. The road derivative is in `art/foxfield.json`. Regenerate it with `python3 tools/foxfield_map.py foxfield.osm college.osm` using the corresponding OSM map extracts for the Lone Elm corridor at 119th and College, including the way IDs in the script. Future streets and the shared driveway stems were traced separately.
+
+- [Foxfield Village](https://www.foxfieldtownhomes.com/) and [USDA NAIP aerial imagery](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer) inform the U-shaped sixplexes, privacy landscaping, tennis court and driveway placement. Access from Lone Elm follows West 117th Street and Deer Run to West 117th Terrace.
+- The 64 additional homes at the northeast corner of 119th and Lone Elm show a possible completed neighborhood based on the [Olathe planning item](https://olatheks.legistar.com/LegislationDetail.aspx?GUID=1B4A7465-2E94-4993-8A8C-21DB53DA0CA5&ID=8068940&Options=&Search=). The arrangement, planting, elevations and views are artistic estimates.
+- [Shops of Sunnybrook](https://www.loopnet.com/Listing/Lone-Elm-College-Blvd-Olathe-KS/24885118/), [Austin’s](https://austinsbarandgrill.com/), Buddy’s, Shell and neighboring shop fronts use approximate tenants, signage, lots and patio details.
+- [Olathe Northwest](https://northwest.olatheschools.org/discover-olathe-northwest/contact-us) at 21300 College Blvd. The campus uses a south-facing brick elevation, a recessed glazed entrance and parking loop informed by [USGS imagery](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer). All buildings are original exterior game models. No aerial imagery is embedded in the release.
+
 # Downtown Olathe location notes
 
 The 47 tour stops use public business listings, county pages and design references. Use **Map & Credits** to go directly to a stop or open its source. **Free drive → District map** starts navigation. Building outlines come from the embedded OpenStreetMap extract. Game coordinates are approximate local metres, with east on +X and south on +Z. The façades, window arrangements, door positions, signs, planters and other furnishings are original artwork. The models do not represent a street survey.

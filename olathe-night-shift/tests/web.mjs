@@ -7,9 +7,9 @@ const source=readFileSync('index.html','utf8'), web=readFileSync('public/index.h
 assert(web.includes('href="./classic.html"') && web.includes('href="./app.webmanifest"'));
 assert(web.includes('id="impactTest"') && web.includes('id="pursuit"'));
 assert(web.length < source.length*.3);
-for(const hash of ['#ridgeview','#shops','#hyvee','#court','#courthouse','#steps','#library','#coffee','#plaza','#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
+for(const hash of ['#foxfield','#terrace','#northwest','#onw','#lone-elm','#sunnybrook','#buddys','#austins','#ridgeview','#shops','#hyvee','#court','#courthouse','#steps','#library','#coffee','#plaza','#119th','#nelson','#north','#train','#roundabout','#barber','#chair','#comet-','#walk','#arcade','#hedge','#sunset'])assert(web.includes(hash),hash);
 for(const name of ['northStart','railCam','takeWheel','rideAgain','barberStart','saveCut','cancelCut','copyLook','challenge','afterHours','interact','turnBack','cometCanvas','cometGun','cometExit'])assert(web.includes('id="'+name+'"'),name);
-assert(!/__(?:HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK|LIBRARY_KIT|HYVEE_KIT|RIDGEVIEW_MAP|COURTHOUSE)__/.test(web));
+assert(!/__(?:FOX|HEDGE|WEST|PORTRAIT|GROVE|NORTH|GRAIN|CREEK|LIBRARY_KIT|HYVEE_KIT|RIDGEVIEW_MAP|COURTHOUSE)__/.test(web));
 let images=0;
 for(const [,format,encoded] of source.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]+)/g)){
   const bytes=Buffer.from(encoded,'base64');
@@ -57,3 +57,11 @@ for(const view of ['ridgeview','pickup','hyvee']){
   }
 }
 console.log('Verified 119th route links and six comparison captures');
+
+const drive=readFileSync('public/drive.html','utf8');
+for(const route of ['onw','buddys','austins','foxfield','terrace']){
+ assert(drive.includes("['"+route+"'")&&web.includes("'#"+route+"'"));
+ assert(statSync('public/drive-'+route+'.jpg').size>100000);
+ assert(!sw.includes('drive-'+route+'.jpg'));
+}
+console.log('Verified the drive gallery and five playable starts');

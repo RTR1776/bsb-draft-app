@@ -37,7 +37,7 @@ function replace(before, after) {
 }
 const cover = page.match(/<img id="cover" alt="" src="([^"]+)"/)[1];
 core.add(cover);
-replace('<title>', '<link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>');
+replace('<title>', '<meta property="og:title" content="Olathe Night Shift · 119th &amp; Lone Elm"><meta property="og:image" content="https://olathe-night-shift.vercel.app/drive-onw.jpg"><meta property="og:description" content="Drive the Trail 4×4 from Hy-Vee through Foxfield and Sunnybrook to Olathe Northwest."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./app.webmanifest"><title>');
 replace('if(!window.OLATHE_DISTRICT && \'serviceWorker\' in navigator', "if(typeof navigator!=='undefined' && 'serviceWorker' in navigator");
 replace('if(groupRender)groupRender.src=', 'const groupPhotoUrl=');
 replace('if(i===2){groupRender=housePhoto;', 'if(i===2){if(!housePhoto.src)housePhoto.src=groupPhotoUrl;groupRender=housePhoto;');
@@ -61,7 +61,8 @@ assert(!page.includes('data:image/webp;base64,'));
 console.log('West Santa Fe', revision, 'HTML bytes', Buffer.byteLength(source), '→', Buffer.byteLength(page));
 
 // The review page is separate from the game and its offline precache.
-for (const name of ['library.html', 'library-before.jpg', 'library-after.jpg',
+for (const name of ['drive.html','drive-onw.jpg','drive-terrace.jpg','drive-austins.jpg','drive-buddys.jpg','drive-foxfield.jpg',
+                    'library.html', 'library-before.jpg', 'library-after.jpg',
                     'library-coffee-before.jpg', 'library-coffee-after.jpg',
                     'court.html', 'court-before.jpg', 'court-after.jpg',
                     'court-day-before.jpg', 'court-day-after.jpg',

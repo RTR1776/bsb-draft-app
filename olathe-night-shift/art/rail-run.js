@@ -285,7 +285,7 @@ const eastboundFlow=['#aa4142','#e7e4d7','#285773','#384149','#d7d7be','#d99e57'
 function eastboundTraffic(dt){
  for(const e of eastboundFlow){
   if(pushed.has(e.obj))continue;
-  if(!playing||pos.z> -920||onTrack||chase){e.obj.visible=false;continue}
+  if(!playing||northRide?.fox&&northRide.auto&&e.west||pos.z> -920||onTrack||chase){e.obj.visible=false;continue}
   const shopping=e.west&&pos.x>1380&&pos.z< -3120;
   const p=shopping?mallTraffic.pose(e.pass):eastboundPath.pose(e.s),sn=Math.sin(p.a),cs=Math.cos(p.a);
   const dx=pos.x-p.x,dz=pos.z-p.z,f=dx*sn+dz*cs,dist=Math.hypot(dx,dz);
@@ -343,6 +343,7 @@ function startNorth(mode='119th'){
  endCircuit();endPursuit();restoreCity();leaveTour();active=null;target=null;route=[];beacon.visible=false;
  car=trailAssets.rig;car.visible=true;avatar.visible=foot=false;viewTurn=viewTilt=camMode=0;
  walkingTo=[];minutes=1059;weather='Clear';speed=slip=spinRate=turn=sideSpeed=0;
+ if(mode==='sunnybrook'||foxStops.some(([id])=>id===mode))return startFox(mode);
  const market=['ridgeview','shops','hyvee'].includes(mode);
  if(market)minutes=mode==='ridgeview'?1101:mode==='shops'?1113:1124;
  const road=market?marketRoad:mode==='nelson'?twinRoad:loopRoad,first=mode==='nelson'?nelsonStart:0;
@@ -383,7 +384,7 @@ function northMotion(dt,steer,throttle,brake){
  const circleSpeed=clamp((Math.abs(s-islandStation-37)-41)/67,0,1);
  const turnSpeed=clamp(Math.abs(s-returnStation)/46,0,1);
  const end=r.road.len+r.first;
- const targetSpeed=r.market?Math.min(
+ const targetSpeed=r.fox?foxSpeed(r,s):r.market?Math.min(
     19.8,8.3+Math.max(0,Math.abs(s-marketRing)-42)*.155,
     5.18+Math.max(0,marketTurn-74-s)*.161,
     3.58+Math.abs(s-marketTurn-128)*.079,Math.max(1,(end-s)*.7)
@@ -397,6 +398,10 @@ function northMotion(dt,steer,throttle,brake){
   wheel.rotation.x+=speed*dt/.434;
   if(wheel.position.z>0)wheel.rotation.y=clamp(2.7*steering/(dt*speed||1),-.51,.51)
  }
+ if(r.s>=end&&r.fox){
+  stopNorth();speed=turn=slip=sideSpeed=0;syncCar();curbView=r.school?'onw':'fox';
+  camMode=0;cameraSnap=true;tickHUD=99;hud();ping([523,659,784]);return true
+ }
  if(r.s>=end&&r.market){arriveMarket();hud();ping([523,659,784]);return true}
  if(r.s>=end){
   speed=0;takeWheel();toast('Back on Iowa Street · Free drive',3500)
@@ -407,6 +412,7 @@ function northCamera(){
  const H=north.grade(pos.x,pos.z);desired.y+=H;desiredLook.y+=H;
  const r=northRide;
  if(!r||foot||modal==='inspect'||flat)return;
+ if(r.fox&&r.auto&&!r.view&&!noMotion&&!camMode)return foxCamera(r,H);
  if(!r.view){
   if(r.market&&r.auto&&!noMotion){
    const a=r.road.at(r.s-8),b=r.road.at(Math.min(r.road.len,r.s+11));
@@ -427,7 +433,7 @@ function northCamera(){
  }
  const lead=trailAssets.consist[0].obj,p=lead.position,s=Math.sin(lead.rotation.y),c=Math.cos(lead.rotation.y);
  const portrait=camera.aspect<.87;
- if(r.market&&r.view===1){
+ if((r.market||r.fox)&&r.view===1){
   const a=r.road.at(Math.min(r.s+22,r.road.len)),size=portrait?1.27:1;
   desired.set(pos.x-26*size,H+29*size,pos.z-29*size);
   desiredLook.set(lerp(pos.x,a.x,.37),H+2,lerp(pos.z,a.z,.37));return
@@ -465,13 +471,14 @@ function northHUD(){
  if(!active&&!target&&!foot&&pos.z< -900)$('dispatchlabel').textContent='NORTH OLATHE';
  const r=northRide,can=!!r&&!foot&&!active&&playing&&car===trailAssets.rig&&!modal;
  $('railbar').hidden=!can;
- if(!can)return;
+ if(!can)return foxArrival();
  $('takeWheel').textContent=r.auto?'Take wheel':'Resume tour';
- $('railCam').textContent=r.market?(r.view?'Chase cam':'Aerial'):r.view===2?'Chase cam':r.view===1?'Train cam':'Aerial';
+ $('railCam').textContent=r.market||r.fox?(r.view?'Chase cam':'Aerial'):r.view===2?'Chase cam':r.view===1?'Train cam':'Aerial';
  if(!r.auto&&!target){
   $('objective').textContent='Trail 4×4';
   $('subobjective').textContent='Stop to get out or choose a route.'
  }
+ if(r.fox&&r.auto)return foxHUD(r);
  if(r.market&&r.auto){
   $('dispatchlabel').textContent='119TH STREET  /  HY-VEE';
   $('objective').textContent=r.s<marketRing-52?'Mill Creek bridge':r.s<marketRing+78?'Northgate circle':
@@ -495,6 +502,12 @@ function paintNorth(c,px,py,scale,full){
   if(northRide?.auto)stroke(northRide.road.points,'#fac067',full?3:Math.max(2.8,scale*.61));
   const train=trailAssets.consist.filter(m=>m.obj.visible).map(({obj})=>[obj.position.x,obj.position.z]);
   stroke(train,'#f47f32',Math.max(3,scale*2.8));
+  if(full||pos.x< -800&&pos.z< -3200){
+   c.fillStyle='#fff3c9';c.font=full?'bold 14px system-ui':'bold 11px system-ui';
+   for(const [x,z,t] of [[-1062,-3705,'Foxfield'],...(full?[[-1350,-4880,'Sunnybrook']]:[[-1273,-4793,'Buddy’s'],[-1388,-4901,'Austin’s']]),[-986,-5250,'ONW']]){
+    c.beginPath();c.arc(px(x),py(z),3,0,Math.PI*2);c.fill();c.fillText(t,px(x)+6,py(z)+4)
+   }
+  }
   if(full||pos.x>1660&&pos.z< -3000){
    c.fillStyle='#f25e51';c.beginPath();c.arc(px(2194),py(-3323),full?4:5,0,Math.PI*2);c.fill();
    c.fillStyle='#fff3c9';c.font=full?'bold 14px system-ui':'bold 11px system-ui';
@@ -509,8 +522,8 @@ function paintNorth(c,px,py,scale,full){
 function chooseNorth(){
  $('railbar').hidden=true;
  panel('north','119th Street','<p>Ride along in the Trail 4×4. Steer, brake or accelerate to take over at any point.</p>'+
-  [['ridgeview','119th to Hy-Vee','Cross the bridge and turn into the grocery lot'],['shops','Ridgeview shops','Start near Sonic and CVS'],['hyvee','Hy-Vee entrance','Start at the store or walk to the doors'],['119th','Mill Creek bridge','Cross above the freight train'],['roundabout','Northgate circle','The sculpture and the twin spans'],['nelson','Both roundabouts','Nelson Road through Northgate'],['train','Prairie Rail','Follow the locomotive'],['north','The full drive','Kansas Avenue to 119th, then back on Iowa']].map(([id,title,hint])=>'<button id="ride-'+id+'" class="job"><strong>'+title+'</strong><span>'+hint+'</span></button>').join(''));
- for(const mode of ['ridgeview','shops','hyvee','119th','roundabout','nelson','train','north'])$('ride-'+mode).onclick=()=>startNorth(mode)
+  [...foxStops,['ridgeview','119th to Hy-Vee','Cross the bridge and turn into the grocery lot'],['shops','Ridgeview shops','Start near Sonic and CVS'],['hyvee','Hy-Vee entrance','Start at the store or walk to the doors'],['119th','Mill Creek bridge','Cross above the freight train'],['roundabout','Northgate circle','The sculpture and the twin spans'],['nelson','Both roundabouts','Nelson Road through Northgate'],['train','Prairie Rail','Follow the locomotive'],['north','The full drive','Kansas Avenue to 119th, then back on Iowa']].map(([id,title,hint])=>'<button id="ride-'+id+'" class="job"><strong>'+title+'</strong><span>'+hint+'</span></button>').join(''));
+ for(const mode of [...foxStops.map(r=>r[0]),'ridgeview','shops','hyvee','119th','roundabout','nelson','train','north'])$('ride-'+mode).onclick=()=>startNorth(mode)
 }
 $('northStart').disabled=false;$('northStart').onclick=chooseNorth;
 $('rideAgain').onclick=chooseNorth;
@@ -526,5 +539,5 @@ $('takeWheel').onclick=()=>{
 };
 $('railCam').onclick=()=>{
  if(!northRide)return;
- northRide.view=(northRide.view+1)%(northRide.market?2:3);camMode=0;cameraSnap=true;northHUD()
+ northRide.view=(northRide.view+1)%(northRide.market||northRide.fox?2:3);camMode=0;cameraSnap=true;northHUD()
 };

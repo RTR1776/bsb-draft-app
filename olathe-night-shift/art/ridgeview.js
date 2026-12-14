@@ -93,6 +93,7 @@
 
   // A single page of in-world lettering covers shop walls, pylon inserts
   // and road blades. Allocate a double-width cell to the main marquee.
+  function lettering(){
   const atlas=document.createElement('canvas');atlas.width=2048;atlas.height=2048;
   const ctx=atlas.getContext('2d'),letters=new T.CanvasTexture(atlas);
   letters.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
@@ -113,8 +114,8 @@
     ctx.save();ctx.beginPath();ctx.rect(a,b,W,D);ctx.clip();
     if(background!==null){ctx.fillStyle=css(background);ctx.fillRect(a,b,W,D)}
     ctx.fillStyle=css(col);
-    const heavy=/Hy-Vee|CVS|DUNKIN|SONIC|FAST|QT/.test(txt);
-    ctx.font=(heavy?'900 ':'bold ')+'80px "DejaVu Sans",sans-serif';
+    const heavy=/AUSTIN|BUDDY|RAVENS|Hy-Vee|CVS|DUNKIN|SONIC|FAST|QT/.test(txt);
+    ctx.font=/FOXFIELD|AUSTIN/.test(txt)?'bold 80px Georgia,serif':(heavy?'900 ':'bold ')+'80px "DejaVu Sans",sans-serif';
     ctx.textAlign='center';ctx.textBaseline='alphabetic';
     const f=ctx.measureText(txt),asc=f.actualBoundingBoxAscent||59,des=f.actualBoundingBoxDescent||1;
     ctx.translate(a+W/2,b+D/2);
@@ -128,6 +129,9 @@
    const X=Math.cos(angle)*w/2,Z=-Math.sin(angle)*w/2;
    quad(ink,[x-X,y-h/2,z-Z],[x+X,y-h/2,z+Z],[x+X,y+h/2,z+Z],[x-X,y+h/2,z-Z],0xffffff,[L,B,U,B,U,V,L,V])
   }
+  return label
+  }
+  const label=lettering();
   for(const [txt,x,y,z,w,h,c] of kit.signs)label(txt,x,y,z,w,h,Math.PI+.011,c);
   const blue=0x233541,porcelain=0xf5f1db,charcoal=0x35393b,putty=0xc7b8a3,metal=0x596367,
    crimson=0xd71a2e,marigold=0xffc72c;
@@ -595,6 +599,7 @@
    const x=2242+(j%2)*7+random()*4,z=-3316+5.3*j;
    if(nearest(x,z).dist>6.5&&!blocked(x,z))tree(x,z,6.3+random()*6.7)
   }
+  // INSERT FOXFIELD
   return {parked,update(camera,quality,L,gold,wet){
    const d=Math.hypot(camera.position.x-2195,camera.position.z+3290);
    root.visible=d<(quality==='balanced'?340:540);

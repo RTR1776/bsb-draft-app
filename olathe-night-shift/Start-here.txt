@@ -1,10 +1,23 @@
 OLATHE NIGHT SHIFT
-119th Street | Mill Creek to Ridgeview
+119th Street | Lone Elm and Olathe Northwest
 
 Unzip this folder. Open Olathe-Night-Shift.html in a desktop browser with
 hardware acceleration enabled. Nothing needs to be installed for the game.
 Without WebGL, driving uses an overhead map and some tour stops use Blender
 renders. Tap Sound to enable the engine, radio and sirens.
+
+Lone Elm and Olathe Northwest
+Choose 119th St rides, then Hy-Vee to Foxfield. Ride west on 119th,
+turn right at Lone Elm and follow 117th Street and Deer Run to 117th
+Terrace. Switch between Street and Aerial at the curb or get out
+with E. Choose Continue to ONW to visit the shops and school.
+Choose Foxfield to Olathe Northwest to start the second drive directly.
+
+Shortcuts are #foxfield, #lone-elm, #terrace, #northwest, #buddys,
+#austins and #onw. F toggles fullscreen where supported.
+The new buildings are exterior game models. The development at
+119th and Lone Elm is an artistic projection of the planned homes.
+The ZIP and web editions use the same 3D renderer and assets.
 
 119th to Hy-Vee
 Choose 119th St, then 119th to Hy-Vee. Your 4x4 crosses Mill Creek,

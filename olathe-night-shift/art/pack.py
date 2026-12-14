@@ -19,12 +19,12 @@ def pack(s):
  for marker,filename in [('RIDGEVIEW STORES','ridgeview.js'),('LANDMARK MESH','landmark.js'),('COUNTY COURTHOUSE','courthouse.js'),('SANTA FE LIBRARY','library.js'),('WEST MAP','west-map.js'),('ROAD AI','driving.js'),('REALTIME LIGHTING','realism.js'),('FASTBACK','fastback.js'),('PEOPLE','people.js'),('WALK','walk.js'),('COMET','comet.js'),('NEIGHBORHOOD','neighborhood.js')]:
   start,end='// BEGIN '+marker,'// END '+marker
   code=(here/filename).read_text().replace('__WEST__',(here/'west-map.json').read_text().strip())
-  if marker=='RIDGEVIEW STORES':code=code.replace('__HYVEE_KIT__',(here/'hyvee.json').read_text().strip())
+  if marker=='RIDGEVIEW STORES':code=code.replace('  // INSERT FOXFIELD',(here/'foxfield.js').read_text()).replace('__HYVEE_KIT__',(here/'hyvee.json').read_text().strip())
   if marker=='COUNTY COURTHOUSE':code=code.replace('__COURTHOUSE__',(here/'courthouse.json').read_text().strip())
   if marker=='SANTA FE LIBRARY':code=code.replace('__LIBRARY_KIT__',(here/'library.json').read_text().strip())
   if marker=='WEST MAP':code=code.replace('__HEDGE__',(here/'hedge.json').read_text().strip())
-  if marker=='WEST MAP':code+='\n'+(here/'north-map.js').read_text().replace('__NORTH__',(here/'north.json').read_text().strip()).replace('__RIDGEVIEW_MAP__',(here/'ridgeview.json').read_text().strip())
-  if marker=='COMET':code+='\n'+(here/'rail-run.js').read_text()
+  if marker=='WEST MAP':code+='\n'+(here/'north-map.js').read_text().replace('__FOX__',(here/'foxfield.json').read_text().strip()).replace('__NORTH__',(here/'north.json').read_text().strip()).replace('__RIDGEVIEW_MAP__',(here/'ridgeview.json').read_text().strip())
+  if marker=='COMET':code+='\n'+(here/'fox-ride.js').read_text()+'\n'+(here/'rail-run.js').read_text()
   if marker=='PEOPLE':code=code.replace('__PORTRAIT__',(here/'portrait.json').read_text().strip())
   if marker=='PEOPLE':code+='\n'+(here/'grooming.js').read_text()
   if marker=='WALK':code+='\n'+(here/'salon.js').read_text()

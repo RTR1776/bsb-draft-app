@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Olathe Night Shift · The Lone Elm drive</title>
+<meta name="theme-color" content="#11191f">
+<meta property="og:title" content="Olathe Night Shift · The Lone Elm drive">
+<meta property="og:description" content="Ride from Hy-Vee to Foxfield, cruise the Sunnybrook shops and pull up at Olathe Northwest. Play in your browser.">
+<meta property="og:image" content="https://olathe-night-shift.vercel.app/drive-onw.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffc263;--paper:#fff9eb;font:16px 'Avenir Next',system-ui,sans-serif;color:var(--paper);background:#11191f}
+body{margin:0}main{margin:auto;max-width:1792px;padding:0 clamp(19px,4vw,74px)}
+header,nav,footer,.row,header a,.controls,#go{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}header{height:clamp(68px,9vh,94px)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;border:0;background:transparent}
+header a{font-size:.94rem;letter-spacing:.055em;font-weight:900;white-space:nowrap}
+header span{font-weight:490;margin-left:.27em}header i{display:inline-block;width:5px;transform:skewX(-19deg);height:22px;background:var(--gold);margin:0 1em 0 1.16em;box-shadow:-8px 4px var(--gold),-16px 8px var(--gold);clip-path:polygon(-480% 70%,-240% 70%,-240% 40%,-115% 40%,-115% 0,110% 0,110% 100%,-480% 100%)}
+#share,.controls button{border:1px solid #ffffff59;border-radius:50px;display:flex;align-items:center;gap:.5em;padding:.67em 1.15em;font-size:.86rem;font-weight:660}
+svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+section{isolation:isolate;position:relative;background:#253744;border-radius:16px;overflow:hidden;display:flex;align-items:end;height:clamp(480px,68svh,930px)}
+#view,section:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#view{object-fit:cover;object-position:50% 44%}
+section:after{content:"";background:linear-gradient(0deg,#081117ed,transparent 47%),linear-gradient(47deg,#09121a96,transparent 56%)}
+.row{width:100%;padding:clamp(22px,3.6vw,72px);align-items:end;gap:20px}
+#label{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:clamp(39px,5.2vw,100px);line-height:1;letter-spacing:-.055em;margin:.15em 0 .38em;font-weight:820;text-wrap:balance}
+#go{font-weight:800;background:var(--gold);color:#15212a;border-radius:7px;width:fit-content;gap:1em;padding:.9em 1.35em}
+#go:hover{background:#ffdb99}.controls{gap:9px}.controls button{background:#17222d9e;padding:.92em}
+button:hover,.controls button:hover{border-color:var(--gold);color:var(--gold)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,32px);margin:1.4em 0 .7em}
+nav a{min-width:0;display:flex;align-items:center;gap:.87em;color:#b5bfc4;font-weight:640;font-size:clamp(.84rem,1.15vw,1.12rem);border-top:2px solid #fff2;padding:.87em 0}
+nav img{width:clamp(58px,6vw,114px);aspect-ratio:1.6;object-fit:cover;border-radius:5px;opacity:.74}
+nav a[aria-current],nav a:hover{color:var(--gold);border-color:currentColor}nav a[aria-current] img{opacity:1}
+footer{padding:1rem 0 2rem;border-top:1px solid #fff2;color:#a9b5bb;font-size:.84rem;gap:1em}footer a{color:var(--paper);font-weight:650;white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:1050px){nav a{display:grid;gap:.45rem}nav img{width:100%;aspect-ratio:2.1}}
+@media(max-width:650px){
+ header a{font-size:.76rem}#share{font-size:.77rem}section{height:auto;min-height:0;display:block;background:#1b2934;border-radius:10px}
+ section:after{display:none}#view{aspect-ratio:1.52;position:static;display:block;height:auto}
+ .row{display:block;padding:1.2em}h1{font-size:clamp(31px,8.5vw,54px);margin:.23em 0 .64em}
+ #label{font-size:.66rem}.controls{position:absolute;bottom:1.28rem;right:1.1rem;gap:.36rem}.controls button{padding:.66em}
+ #go{font-size:.89rem;padding:.78em 1em;gap:.62rem}nav{grid-template-columns:repeat(3,1fr);row-gap:0}nav a{font-size:.79rem}
+ footer{display:grid;font-size:.79rem}}
+</style></head>
+<body><main>
+<header><a href="./"><i></i>OLATHE <span>NIGHT SHIFT</span></a>
+<button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg><span aria-live="polite">Share</span></button></header>
+<section aria-label="Route preview">
+<img id="view" src="drive-onw.jpg" alt="The Trail 4×4 outside Olathe Northwest High School at dusk">
+<div class="row"><div aria-live="polite"><div id="label">College Boulevard</div><h1>Olathe Northwest</h1>
+<a id="go" href="./#onw"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M6 3 20 12 6 21Z"/></svg>Start here</a></div>
+<div class="controls"><button aria-label="Previous stop" id="prev"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button aria-label="Next stop" id="next"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+</section>
+<nav aria-label="Jump to a stop"></nav>
+<footer><span>In-game views · Ride along or steer to take over.</span><a href="./#northwest">Foxfield to the school &nbsp; ↗</a><a href="./Olathe-Play.zip">Download game &nbsp; ↓</a></footer>
+</main><script>
+const stops=[
+ ['foxfield','Hy-Vee','Ridgeview · 119th Street','Hy-Vee'],
+ ['terrace','Foxfield','Lone Elm · 117th Terrace','Foxfield'],
+ ['buddys','Buddy’s','Sunnybrook · 112th Terrace','Buddy’s'],
+ ['austins','Austin’s Bar & Grill','Shops of Sunnybrook','Austin’s'],
+ ['onw','Olathe Northwest','College Boulevard','Northwest']
+];
+const el=s=>document.querySelector(s),nav=el('nav');
+let index;
+for(const [slug,title,,short] of stops){
+ const a=document.createElement('a'),photo=new Image();
+ photo.src='drive-'+slug+'.jpg';photo.alt='';
+ a.href='#'+slug;a.append(photo,short);nav.append(a)
+}
+function show(){
+ index=stops.findIndex(([slug])=>'#'+slug===location.hash);
+ if(index<0)index=stops.length-1;
+ const [slug,title,place]=stops[index];
+ el('#view').src='drive-'+slug+'.jpg';el('#view').alt='In-game view of '+title+' in Olathe';
+ el('#label').textContent=place;el('h1').textContent=title;el('#go').href='./#'+slug;
+ for(const [i,a] of Array.from(nav.children).entries()){
+  if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
+ }
+}
+function move(delta){location.hash=stops[(index+delta+stops.length)%stops.length][0]}
+el('#prev').onclick=()=>move(-1);el('#next').onclick=()=>move(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+addEventListener('hashchange',show);show();
+el('#share').onclick=async()=>{
+ const url=location.href;
+ try{
+  if(navigator.share)await navigator.share({title:document.title,url});
+  else{
+   await navigator.clipboard.writeText(url);
+   el('#share span').textContent='Copied';
+   setTimeout(()=>el('#share span').textContent='Share',1800)
+  }
+ }catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}
+};
+</script></body></html>

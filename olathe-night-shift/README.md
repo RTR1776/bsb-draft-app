@@ -1,5 +1,9 @@
 # Olathe Night Shift
 
+[Preview the Lone Elm drive](https://olathe-night-shift.vercel.app/drive.html) · [Play from Hy-Vee](https://olathe-night-shift.vercel.app/#foxfield) · [Download](https://olathe-night-shift.vercel.app/Olathe-Play.zip)
+
+Select **119th St rides**. Follow the westbound lanes through Northgate, cross Mill Creek and turn north at Lone Elm. At 117th Terrace, **Aerial** shows the shared motor courts. **Continue to ONW** runs through Sunnybrook and ends at the high school. You can steer, walk or take the guided ride. See [location notes](LOCATIONS.md) for sources and artistic choices.
+
 [Play 119th Street to Hy-Vee](https://olathe-night-shift.vercel.app/#ridgeview) · [Developer handoff](HANDOFF.md)
 
 [Cross the 119th Street bridge](https://olathe-night-shift.vercel.app/#119th) · [Both roundabouts](https://olathe-night-shift.vercel.app/#nelson) · [Drive the roundabout](https://olathe-night-shift.vercel.app/#roundabout) · [Follow Prairie Rail](https://olathe-night-shift.vercel.app/#train) · [Start on Kansas Avenue](https://olathe-night-shift.vercel.app/#north)

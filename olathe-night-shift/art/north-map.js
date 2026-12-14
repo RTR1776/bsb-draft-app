@@ -3,7 +3,9 @@
 {
  const n=data.north=__NORTH__;
  n.market=__RIDGEVIEW_MAP__;
- n.roads.push(...n.market.roads);
+ n.fox=__FOX__;
+ n.roads.push(...n.market.roads,...n.fox.roads);
+ n.homes.push(...n.fox.homes);
  data.buildings.push(...n.market.buildings);
  // The earlier health department proxy is now covered by its full outline.
  n.homes=n.homes.filter(([x,z])=>x!==1529.5||z!==-3597.6);

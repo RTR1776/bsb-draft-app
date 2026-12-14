@@ -391,3 +391,59 @@ $('rideAgain').click();$('ride-hyvee').click();hud();expect(atMarket()&&!foot&&!
 titleScreen();cameraUpdate(0);skyUpdate(0);
 expect(!marketModel.visible,'cull grocery on return to downtown');
 console.log('PASS Ridgeview, 47 footprints, 17 road sections,',world.ridgeBlock.parked.length,'parked cars, guided drive, takeover, return and walking');
+
+// Check both sides of the hand-off on 117th Terrace, the main travel lanes,
+// the accessible court and the end of the campus drive.
+{
+ let inspected=0, samples=0;
+ scene.traverse(mesh=>{
+  if(!mesh.isMesh)return;
+  const vertices=mesh.geometry.getAttribute('position');
+  expect(vertices&&vertices.count>0,'empty geometry '+mesh.name);
+  for(const n of vertices.array)expect(Number.isFinite(n),'bad vertex in '+mesh.name);
+  if(mesh.isInstancedMesh){
+   for(const n of mesh.instanceMatrix.array)expect(Number.isFinite(n),'non-finite transform')
+  }
+  inspected++
+ });
+ expect(north.fox.roads.length===57&&north.fox.homes.length===128,'northwest map');
+ expect(north.fox.parcels.length>200,'missing buildings');
+ for(const [x,z] of [[-986,-5250],[-1270,-4788],[-1392,-4897],[-1078,-3714],[-1049,-3710],[-1063,-3695]]){
+  expect(world.blocked(x,z),'missing wall at '+[x,z])
+ }
+ for(const [mode,lo,hi] of [['foxfield',4130,4150],['northwest',2225,2250]]){
+  if(mode==='foxfield'){chooseNorth();$('ride-foxfield').click()}
+  else $('gardenWalk').click();
+  const r=northRide;
+  expect(r?.mode===mode&&r.auto&&r.road.len>lo&&r.road.len<hi,'route '+mode);
+  $('railCam').click();cameraUpdate(0);expect(r.view===1,'overview');
+  $('railCam').click();expect(r.view===0,'chase');
+  for(let s=0;s<r.road.len;s+=.25){
+   const {x,z,a}=r.road.pose(s),q=world.nearest(x,z);
+   expect(q.dist<=q.seg.w/2&&!hits(x,z,a),'blocked or off road '+mode+' '+[s,x,z]);
+   samples++
+  }
+  step(50);keys.add('d');step(4);keys.clear();expect(!r.auto,'take over');
+  $('takeWheel').click();expect(r.auto,'resume');
+  for(let i=0;i<3500&&northRide;i++){
+   traffic(.1);step(9);
+   if(i%10===0){cameraUpdate(.1);hud()}
+   if(i%3===0)expect(!hits(pos.x,pos.z,pos.a),'traffic obstruction '+mode+' '+r.s)
+  }
+  hud();cameraUpdate(0);
+  expect(!northRide&&speed===0&&!$('gardenWalk').hidden,'stopped '+mode);
+  expect(curbView===(mode==='foxfield'?'fox':'onw'),'arrival camera');
+  $('stopView').click();cameraUpdate(0);expect(camera.position.y>45,'aerial view');
+  $('stopView').click();cameraUpdate(0);
+  if(mode==='foxfield'){
+   for(let z=-3732;z<=-3705;z+=.5)expect(!hits(-1062,z,0),'shared court blocked '+z);
+   expect($('gardenWalk').textContent==='Continue to ONW','next drive')
+  }
+  toggleFoot();step(70);expect(foot&&avatar.visible,'exit at '+mode);
+  toggleFoot();step(70);hud();expect(!foot,'back in at '+mode);
+ }
+ for(const [id] of foxStops){
+  startNorth(id);cameraUpdate(0);hud();expect(northRide.mode===id&&!hits(pos.x,pos.z,pos.a),'shortcut '+id)
+ }
+ titleScreen();console.log('PASS',inspected,'meshes,',samples,'Foxfield and Northwest samples, shared driveway, both stops, walking and shortcuts')
+}
