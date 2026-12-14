@@ -359,10 +359,20 @@ expect(north.market.buildings.length===47&&north.market.roads.length===17,'Ridge
 expect(world.ridgeBlock.parked.length>200,'parking lots');
 startNorth('ridgeview');cameraUpdate(0);skyUpdate(0);
 expect(marketRoad.len>1650&&marketRoad.len<1660&&northRide.auto&&!marketModel.visible,'Mill Creek start');
+// Measure against 119th itself. At crossings the nearest line can be a side road.
+const deckDivider=distancePath(north.by.east),exitDivider=distancePath(north.by.eastOut);
 for(let s=0;s<marketRoad.len;s+=.75){
  const p=marketRoad.pose(s),q=world.nearest(p.x,p.z);
+ if(p.x<1000||p.x>1350&&p.x<1820){
+  const divider=p.x<1000?deckDivider:exitDivider;
+  const d=divider.at(divider.near(p.x,p.z));
+  const offset=Math.hypot(p.x-d.x,p.z-d.z);
+  expect(p.z>d.z&&offset>1.9&&offset<2.55,'wrong lane at '+s);
+ }
  expect(q.dist<=q.seg.w/2+.3&&!hits(p.x,p.z,p.a),'obstruction or missing pavement at '+s);
 }
+const southArc=marketRoad.pose(marketRoad.near(1093,-3399));
+expect(southArc.z> -3400&&southArc.z< -3398,'outer lane around Northgate');
 $('railCam').click();cameraUpdate(0);expect(northRide.view===1,'market aerial');
 $('railCam').click();expect(northRide.view===0,'market chase camera');
 step(90);keys.add('w');step(6);keys.clear();expect(!northRide.auto,'market takeover');

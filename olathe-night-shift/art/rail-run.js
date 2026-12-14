@@ -253,8 +253,15 @@ function smoothRoute(path){
 // peel into the curb lane and trace the actual Hy-Vee entrance drive.
 const marketRoad=(()=>{
  const m=north.by;
- return smoothRoute([[778,-3469.26],...m.east.slice(-4),...m.circle.slice(4,17),
-   ...m.eastOut.map(([x,z])=>[x,z+clamp((x-1226)*.03,0,2.21)]),
+ // Offset the sampled road centre along its local right-hand normal.
+ // A constant Z shift would cut across the lane on the roundabout.
+ const center=[[778,-3469.26],...m.east.slice(-4),...m.circle.slice(4,17),...m.eastOut];
+ const lane=center.map(([x,z],i)=>{
+  const [ax,az]=center[Math.max(0,i-1)],[bx,bz]=center[Math.min(center.length-1,i+1)];
+  const dx=bx-ax,dz=bz-az,k=2.21/Math.hypot(dx,dz);
+  return x>=1306?[x,z+2.21]:[x-k*dz,z+k*dx]
+ });
+ return smoothRoute([...lane,
    ...m.marketE.slice(1,4).map(([x,z])=>[x,z+2.21]),[2106,-3464.2],[2143,-3464.4],
    ...m.inlet.slice(1),...m.store.slice(1,14),[2194.4,-3331.94]])
 })();
@@ -402,17 +409,15 @@ function northCamera(){
  if(!r||foot||modal==='inspect'||flat)return;
  if(!r.view){
   if(r.market&&r.auto&&!noMotion){
-   const a=r.road.at(Math.max(0,r.s-8)),b=r.road.at(Math.min(r.road.len,r.s+11));
-   if(r.s>8){
-    // The follow camera looks past the hood towards each frontage on
-    // guided runs. Touching any driving control restores normal chase.
-    const pass=(x,w,t=pos.x)=>.5+.5*Math.cos(Math.min(1,Math.abs(t-x)/w)*Math.PI);
-    const glance=pos.z< -3455?.58*pass(1871,142)-.62*pass(2114,103):
-      .526*pass(-3369,33,pos.z)-.463*pass(2220,24)*pass(-3332,9,pos.z);
-    const dx=pos.x-a.x,dz=pos.z-a.z,s=Math.sin(glance),c=Math.cos(glance);
-    desired.set(pos.x-dx*c+dz*s,H+3.18,pos.z-dz*c-dx*s);
-    desiredLook.set(pos.x+(b.x-pos.x)*.58-dz*s,H+1.56,pos.z+(b.z-pos.z)*.58+dx*s)
-   }
+   const a=r.road.at(r.s-8),b=r.road.at(Math.min(r.road.len,r.s+11));
+   // The follow camera looks past the hood towards each frontage on
+   // guided runs. Touching any driving control restores normal chase.
+   const pass=(x,w,t=pos.x)=>.5+.5*Math.cos(Math.min(1,Math.abs(t-x)/w)*Math.PI);
+   const glance=pos.z< -3455?.58*pass(1871,142)-.62*pass(2114,103):
+     .526*pass(-3369,33,pos.z)-.463*pass(2220,24)*pass(-3332,9,pos.z);
+   const dx=pos.x-a.x,dz=pos.z-a.z,s=Math.sin(glance),c=Math.cos(glance);
+   desired.set(pos.x-dx*c+dz*s,H+3.18,pos.z-dz*c-dx*s);
+   desiredLook.set(pos.x+(b.x-pos.x)*.58-dz*s,H+1.56,pos.z+(b.z-pos.z)*.58+dx*s)
   }
   return
  }
